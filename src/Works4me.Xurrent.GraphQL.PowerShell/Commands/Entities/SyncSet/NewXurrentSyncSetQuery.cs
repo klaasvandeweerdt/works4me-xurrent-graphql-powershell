@@ -146,13 +146,6 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         public CalendarQuery? SelectedRecordsAsCalendar { get; set; }
 
         /// <summary>
-        /// Includes a nested <see cref="CiStagedChangeQuery"/> in the <see cref="SyncSetQuery"/>, allowing related SelectedRecords data, cast to <see cref="CiStagedChange"/>, to be retrieved as part of the query.
-        /// </summary>
-        [Parameter(Mandatory = false, Position = 9, ValueFromPipelineByPropertyName = true)]
-        [ValidateNotNull]
-        public CiStagedChangeQuery? SelectedRecordsAsCiStagedChange { get; set; }
-
-        /// <summary>
         /// Includes a nested <see cref="ClosureCodeQuery"/> in the <see cref="SyncSetQuery"/>, allowing related SelectedRecords data, cast to <see cref="ClosureCode"/>, to be retrieved as part of the query.
         /// </summary>
         [Parameter(Mandatory = false, Position = 9, ValueFromPipelineByPropertyName = true)]
@@ -207,6 +200,13 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         [Parameter(Mandatory = false, Position = 9, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public FirstLineSupportAgreementQuery? SelectedRecordsAsFirstLineSupportAgreement { get; set; }
+
+        /// <summary>
+        /// Includes a nested <see cref="GoldenSetItemQuery"/> in the <see cref="SyncSetQuery"/>, allowing related SelectedRecords data, cast to <see cref="GoldenSetItem"/>, to be retrieved as part of the query.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 9, ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNull]
+        public GoldenSetItemQuery? SelectedRecordsAsGoldenSetItem { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="HolidayQuery"/> in the <see cref="SyncSetQuery"/>, allowing related SelectedRecords data, cast to <see cref="Holiday"/>, to be retrieved as part of the query.
@@ -398,6 +398,13 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         public ScrumWorkspaceQuery? SelectedRecordsAsScrumWorkspace { get; set; }
 
         /// <summary>
+        /// Includes a nested <see cref="SeraAiStudioQuery"/> in the <see cref="SyncSetQuery"/>, allowing related SelectedRecords data, cast to <see cref="SeraAiStudio"/>, to be retrieved as part of the query.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 9, ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNull]
+        public SeraAiStudioQuery? SelectedRecordsAsSeraAiStudio { get; set; }
+
+        /// <summary>
         /// Includes a nested <see cref="ServiceCategoryQuery"/> in the <see cref="SyncSetQuery"/>, allowing related SelectedRecords data, cast to <see cref="ServiceCategory"/>, to be retrieved as part of the query.
         /// </summary>
         [Parameter(Mandatory = false, Position = 9, ValueFromPipelineByPropertyName = true)]
@@ -587,13 +594,6 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         public UiExtensionQuery? SelectedRecordsAsUiExtension { get; set; }
 
         /// <summary>
-        /// Includes a nested <see cref="VirtualAgentDesignQuery"/> in the <see cref="SyncSetQuery"/>, allowing related SelectedRecords data, cast to <see cref="VirtualAgentDesign"/>, to be retrieved as part of the query.
-        /// </summary>
-        [Parameter(Mandatory = false, Position = 9, ValueFromPipelineByPropertyName = true)]
-        [ValidateNotNull]
-        public VirtualAgentDesignQuery? SelectedRecordsAsVirtualAgentDesign { get; set; }
-
-        /// <summary>
         /// Includes a nested <see cref="WaitingForCustomerFollowUpQuery"/> in the <see cref="SyncSetQuery"/>, allowing related SelectedRecords data, cast to <see cref="WaitingForCustomerFollowUp"/>, to be retrieved as part of the query.
         /// </summary>
         [Parameter(Mandatory = false, Position = 9, ValueFromPipelineByPropertyName = true)]
@@ -718,9 +718,6 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
             if (SelectedRecordsAsCalendar is not null && MyInvocation.BoundParameters.ContainsKey(nameof(SelectedRecordsAsCalendar)))
                 query.SelectSelectedRecords(SelectedRecordsAsCalendar);
 
-            if (SelectedRecordsAsCiStagedChange is not null && MyInvocation.BoundParameters.ContainsKey(nameof(SelectedRecordsAsCiStagedChange)))
-                query.SelectSelectedRecords(SelectedRecordsAsCiStagedChange);
-
             if (SelectedRecordsAsClosureCode is not null && MyInvocation.BoundParameters.ContainsKey(nameof(SelectedRecordsAsClosureCode)))
                 query.SelectSelectedRecords(SelectedRecordsAsClosureCode);
 
@@ -744,6 +741,9 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
 
             if (SelectedRecordsAsFirstLineSupportAgreement is not null && MyInvocation.BoundParameters.ContainsKey(nameof(SelectedRecordsAsFirstLineSupportAgreement)))
                 query.SelectSelectedRecords(SelectedRecordsAsFirstLineSupportAgreement);
+
+            if (SelectedRecordsAsGoldenSetItem is not null && MyInvocation.BoundParameters.ContainsKey(nameof(SelectedRecordsAsGoldenSetItem)))
+                query.SelectSelectedRecords(SelectedRecordsAsGoldenSetItem);
 
             if (SelectedRecordsAsHoliday is not null && MyInvocation.BoundParameters.ContainsKey(nameof(SelectedRecordsAsHoliday)))
                 query.SelectSelectedRecords(SelectedRecordsAsHoliday);
@@ -826,6 +826,9 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
             if (SelectedRecordsAsScrumWorkspace is not null && MyInvocation.BoundParameters.ContainsKey(nameof(SelectedRecordsAsScrumWorkspace)))
                 query.SelectSelectedRecords(SelectedRecordsAsScrumWorkspace);
 
+            if (SelectedRecordsAsSeraAiStudio is not null && MyInvocation.BoundParameters.ContainsKey(nameof(SelectedRecordsAsSeraAiStudio)))
+                query.SelectSelectedRecords(SelectedRecordsAsSeraAiStudio);
+
             if (SelectedRecordsAsServiceCategory is not null && MyInvocation.BoundParameters.ContainsKey(nameof(SelectedRecordsAsServiceCategory)))
                 query.SelectSelectedRecords(SelectedRecordsAsServiceCategory);
 
@@ -906,9 +909,6 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
 
             if (SelectedRecordsAsUiExtension is not null && MyInvocation.BoundParameters.ContainsKey(nameof(SelectedRecordsAsUiExtension)))
                 query.SelectSelectedRecords(SelectedRecordsAsUiExtension);
-
-            if (SelectedRecordsAsVirtualAgentDesign is not null && MyInvocation.BoundParameters.ContainsKey(nameof(SelectedRecordsAsVirtualAgentDesign)))
-                query.SelectSelectedRecords(SelectedRecordsAsVirtualAgentDesign);
 
             if (SelectedRecordsAsWaitingForCustomerFollowUp is not null && MyInvocation.BoundParameters.ContainsKey(nameof(SelectedRecordsAsWaitingForCustomerFollowUp)))
                 query.SelectSelectedRecords(SelectedRecordsAsWaitingForCustomerFollowUp);

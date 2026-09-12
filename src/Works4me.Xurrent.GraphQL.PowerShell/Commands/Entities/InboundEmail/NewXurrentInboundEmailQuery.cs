@@ -90,6 +90,13 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         public WorkflowTaskQuery? RecordAsWorkflowTask { get; set; }
 
         /// <summary>
+        /// Includes a nested <see cref="PersonQuery"/> in the <see cref="InboundEmailQuery"/>, allowing related <see cref="Person"/> data to be retrieved as part of the query.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 4, ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNull]
+        public PersonQuery? ScrubbedBy { get; set; }
+
+        /// <summary>
         /// Executes the cmdlet processing logic.<br/>
         /// Builds a <see cref="InboundEmailQuery"/> based on the provided parameters and writes the configured query object to the pipeline.<br/>
         /// </summary>
@@ -126,6 +133,9 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
 
             if (RecordAsWorkflowTask is not null && MyInvocation.BoundParameters.ContainsKey(nameof(RecordAsWorkflowTask)))
                 query.SelectRecord(RecordAsWorkflowTask);
+
+            if (ScrubbedBy is not null && MyInvocation.BoundParameters.ContainsKey(nameof(ScrubbedBy)))
+                query.SelectScrubbedBy(ScrubbedBy);
 
             query.Select(Properties);
             WriteObject(query);

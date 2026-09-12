@@ -111,53 +111,60 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         public string? Keywords { get; set; }
 
         /// <summary>
-        /// Whether the knowledge article needs to be available to anyone, including people without access to Xurrent.
+        /// The source language the subject, description, instructions and keywords are authored in. Defaults to the language of the account.<br/>
+        /// The list with possible values is available on the Xurrent developer site.<br/>
         /// </summary>
         [Parameter(Mandatory = false, Position = 15, ValueFromPipelineByPropertyName = true)]
+        public string? Language { get; set; }
+
+        /// <summary>
+        /// Whether the knowledge article needs to be available to anyone, including people without access to Xurrent.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 16, ValueFromPipelineByPropertyName = true)]
         public bool? Public { get; set; }
 
         /// <summary>
         /// Identifiers of service instances linked to this knowledge article.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 16, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 17, ValueFromPipelineByPropertyName = true)]
         public string[]? ServiceInstanceIds { get; set; }
 
         /// <summary>
         /// An identifier for the client application submitting the resource or the name of an external system.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 17, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 18, ValueFromPipelineByPropertyName = true)]
         public string? Source { get; set; }
 
         /// <summary>
         /// The unique identifier of the resource in an external system.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 18, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 19, ValueFromPipelineByPropertyName = true)]
         public string? SourceID { get; set; }
 
         /// <summary>
         /// The current status of the knowledge article.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 19, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 20, ValueFromPipelineByPropertyName = true)]
         public KnowledgeArticleStatus? Status { get; set; }
 
         /// <summary>
         /// Identifier of the knowledge article template that this knowledge article is based on.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 20, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 21, ValueFromPipelineByPropertyName = true)]
         public string? TemplateId { get; set; }
 
         /// <summary>
         /// Specifies the <see cref="KnowledgeArticleQuery"/> that defines which fields of the <see cref="KnowledgeArticleCreatePayload"/> are returned by the mutation.<br/>
         /// If omitted, a default selection is used.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 21, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 22, ValueFromPipelineByPropertyName = true)]
         public KnowledgeArticleQuery ResponseQuery { get; set; } = new();
 
         /// <summary>
         /// Specifies the <see cref="XurrentPowerShellClient"/> instance to use for execution.<br/>
         /// If omitted, the first created client instance or active connection will be used.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 22, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 23, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public XurrentPowerShellClient? Client { get; set; }
 
@@ -213,6 +220,9 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
 
             if (MyInvocation.BoundParameters.ContainsKey(nameof(Keywords)))
                 input.Keywords = Keywords;
+
+            if (MyInvocation.BoundParameters.ContainsKey(nameof(Language)))
+                input.Language = Language;
 
             if (MyInvocation.BoundParameters.ContainsKey(nameof(Public)))
                 input.Public = Public;

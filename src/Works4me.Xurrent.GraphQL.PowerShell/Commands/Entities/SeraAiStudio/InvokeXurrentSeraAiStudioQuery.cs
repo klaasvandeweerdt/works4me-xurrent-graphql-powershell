@@ -5,20 +5,20 @@ using Works4me.Xurrent.GraphQL.PowerShell.Client;
 namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
 {
     /// <summary>
-    /// Invokes the <see cref="CiStagedChangeQuery"/> against the Xurrent GraphQL API and writes the resulting <see cref="CiStagedChange"/> items to the pipeline.<br/>
+    /// Invokes the <see cref="SeraAiStudioQuery"/> against the Xurrent GraphQL API and writes the resulting <see cref="SeraAiStudio"/> items to the pipeline.<br/>
     /// Use this cmdlet to execute a composed query and retrieve data.<br/>
     /// </summary>
-    [Cmdlet(VerbsLifecycle.Invoke, "XurrentCiStagedChangeQuery")]
-    [OutputType(typeof(CiStagedChange))]
-    public class InvokeXurrentCiStagedChangeQuery : XurrentCmdletBase
+    [Cmdlet(VerbsLifecycle.Invoke, "XurrentSeraAiStudioQuery")]
+    [OutputType(typeof(SeraAiStudio))]
+    public class InvokeXurrentSeraAiStudioQuery : XurrentCmdletBase
     {
         /// <summary>
-        /// Specifies the <see cref="CiStagedChangeQuery"/> to execute.<br/>
-        /// This parameter is required and determines which <see cref="CiStagedChange"/> data is retrieved.<br/>
+        /// Specifies the <see cref="SeraAiStudioQuery"/> to execute.<br/>
+        /// This parameter is required and determines which <see cref="SeraAiStudio"/> data is retrieved.<br/>
         /// </summary>
         [Parameter(Mandatory = true, Position = 0, ValueFromPipeline = true, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
-        public CiStagedChangeQuery? Query { get; set; }
+        public SeraAiStudioQuery? Query { get; set; }
 
         /// <summary>
         /// Specifies the <see cref="XurrentPowerShellClient"/> instance to use for execution.<br/>
@@ -36,18 +36,18 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         {
             try
             {
-                CiStagedChangeQuery query = Query ?? throw new ArgumentNullException(nameof(Query));
+                SeraAiStudioQuery query = Query ?? throw new ArgumentNullException(nameof(Query));
                 XurrentPowerShellClient client = Client ?? XurrentPowerShellClientManager.GetClient();
-                ReadOnlyDataCollection<CiStagedChange> result = client.Client.GetAsync(query).GetAwaiter().GetResult();
-                WriteObject(result, true);
+                SeraAiStudio? result = client.Client.GetAsync(query).GetAwaiter().GetResult();
+                WriteObject(result, false);
             }
             catch (XurrentException ex)
             {
-                ThrowTerminatingError(new ErrorRecord(ex, nameof(InvokeXurrentCiStagedChangeQuery), ErrorCategory.NotSpecified, this));
+                ThrowTerminatingError(new ErrorRecord(ex, nameof(InvokeXurrentSeraAiStudioQuery), ErrorCategory.NotSpecified, this));
             }
             catch (Exception ex)
             {
-                ThrowTerminatingError(new ErrorRecord(ex, nameof(InvokeXurrentCiStagedChangeQuery), ErrorCategory.NotSpecified, this));
+                ThrowTerminatingError(new ErrorRecord(ex, nameof(InvokeXurrentSeraAiStudioQuery), ErrorCategory.NotSpecified, this));
             }
         }
     }

@@ -202,41 +202,47 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         public string? TimeZone { get; set; }
 
         /// <summary>
-        /// UI extension that is to be applied to the record.
+        /// Whether the subject of requests created from this template is automatically translated to the language of the viewer. When false, the subject is always displayed in its original language.
         /// </summary>
         [Parameter(Mandatory = false, Position = 31, ValueFromPipelineByPropertyName = true)]
+        public bool? TranslateSubject { get; set; }
+
+        /// <summary>
+        /// UI extension that is to be applied to the record.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 32, ValueFromPipelineByPropertyName = true)]
         public string? UiExtensionId { get; set; }
 
         /// <summary>
         /// Whether a new request that is created based on the template is to be marked as urgent.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 32, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 33, ValueFromPipelineByPropertyName = true)]
         public bool? Urgent { get; set; }
 
         /// <summary>
         /// Identifier of the Workflow Manager linked to the request template. _Required_ when a Workflow Template is defined, and the Service does not define a Workflow Manager.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 33, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 34, ValueFromPipelineByPropertyName = true)]
         public string? WorkflowManagerId { get; set; }
 
         /// <summary>
         /// Identifier of the Workflow Template related to the request template. _Required_ when the _Status_ is set to _Workflow Pending_.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 34, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 35, ValueFromPipelineByPropertyName = true)]
         public string? WorkflowTemplateId { get; set; }
 
         /// <summary>
         /// Specifies the <see cref="RequestTemplateQuery"/> that defines which fields of the <see cref="RequestTemplateCreatePayload"/> are returned by the mutation.<br/>
         /// If omitted, a default selection is used.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 35, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 36, ValueFromPipelineByPropertyName = true)]
         public RequestTemplateQuery ResponseQuery { get; set; } = new();
 
         /// <summary>
         /// Specifies the <see cref="XurrentPowerShellClient"/> instance to use for execution.<br/>
         /// If omitted, the first created client instance or active connection will be used.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 36, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 37, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public XurrentPowerShellClient? Client { get; set; }
 
@@ -340,6 +346,9 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
 
             if (MyInvocation.BoundParameters.ContainsKey(nameof(TimeZone)))
                 input.TimeZone = TimeZone;
+
+            if (MyInvocation.BoundParameters.ContainsKey(nameof(TranslateSubject)))
+                input.TranslateSubject = TranslateSubject;
 
             if (MyInvocation.BoundParameters.ContainsKey(nameof(UiExtensionId)))
                 input.UiExtensionId = UiExtensionId;

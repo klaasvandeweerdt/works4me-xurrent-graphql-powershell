@@ -109,96 +109,102 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         public ProjectPhaseInput[]? NewPhases { get; set; }
 
         /// <summary>
-        /// High-level description of the project. It is also used to add any information that could prove useful for anyone involved in the project, including the people whose approval is needed and the people who are helping to implement it.
+        /// Tags to be added to the project.
         /// </summary>
         [Parameter(Mandatory = false, Position = 15, ValueFromPipelineByPropertyName = true)]
+        public TagInput[]? NewTags { get; set; }
+
+        /// <summary>
+        /// High-level description of the project. It is also used to add any information that could prove useful for anyone involved in the project, including the people whose approval is needed and the people who are helping to implement it.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 16, ValueFromPipelineByPropertyName = true)]
         public string? Note { get; set; }
 
         /// <summary>
         /// Identifiers of the problems of the project.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 16, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 17, ValueFromPipelineByPropertyName = true)]
         public string[]? ProblemIds { get; set; }
 
         /// <summary>
         /// Used to indicate which program the project is a part of.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 17, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 18, ValueFromPipelineByPropertyName = true)]
         public string? Program { get; set; }
 
         /// <summary>
         /// Identifiers of the requests of the project.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 18, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 19, ValueFromPipelineByPropertyName = true)]
         public string[]? RequestIds { get; set; }
 
         /// <summary>
         /// The risk level of the project.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 19, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 20, ValueFromPipelineByPropertyName = true)]
         public string? RiskLevel { get; set; }
 
         /// <summary>
         /// An identifier for the client application submitting the resource or the name of an external system.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 20, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 21, ValueFromPipelineByPropertyName = true)]
         public string? Source { get; set; }
 
         /// <summary>
         /// The unique identifier of the resource in an external system.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 21, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 22, ValueFromPipelineByPropertyName = true)]
         public string? SourceID { get; set; }
 
         /// <summary>
         /// Automatically set based on the status of the project's tasks.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 22, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 23, ValueFromPipelineByPropertyName = true)]
         public ProjectStatus? Status { get; set; }
 
         /// <summary>
         /// The time zone that applies to the selected work hours.<br/>
         /// The list with possible values is available on the Xurrent developer site.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 23, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 24, ValueFromPipelineByPropertyName = true)]
         public string? TimeZone { get; set; }
 
         /// <summary>
         /// UI extension that is to be applied to the record.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 24, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 25, ValueFromPipelineByPropertyName = true)]
         public string? UiExtensionId { get; set; }
 
         /// <summary>
         /// The estimated financial value that the implementation of the project will deliver for the entire ROI calculation period.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 25, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 26, ValueFromPipelineByPropertyName = true)]
         public decimal? Value { get; set; }
 
         /// <summary>
         /// Identifiers of the workflows of the project.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 26, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 27, ValueFromPipelineByPropertyName = true)]
         public string[]? WorkflowIds { get; set; }
 
         /// <summary>
         /// Identifier of the calendar that defines the work hours that are to be used to calculate the anticipated assignment and completion target for the tasks of the project.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 27, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 28, ValueFromPipelineByPropertyName = true)]
         public string? WorkHoursId { get; set; }
 
         /// <summary>
         /// Specifies the <see cref="ProjectQuery"/> that defines which fields of the <see cref="ProjectCreatePayload"/> are returned by the mutation.<br/>
         /// If omitted, a default selection is used.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 28, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 29, ValueFromPipelineByPropertyName = true)]
         public ProjectQuery ResponseQuery { get; set; } = new();
 
         /// <summary>
         /// Specifies the <see cref="XurrentPowerShellClient"/> instance to use for execution.<br/>
         /// If omitted, the first created client instance or active connection will be used.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 29, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 30, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public XurrentPowerShellClient? Client { get; set; }
 
@@ -254,6 +260,9 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
 
             if (MyInvocation.BoundParameters.ContainsKey(nameof(NewPhases)))
                 input.NewPhases = NewPhases is null ? new() : new(NewPhases);
+
+            if (MyInvocation.BoundParameters.ContainsKey(nameof(NewTags)))
+                input.NewTags = NewTags is null ? new() : new(NewTags);
 
             if (MyInvocation.BoundParameters.ContainsKey(nameof(Note)))
                 input.Note = Note;

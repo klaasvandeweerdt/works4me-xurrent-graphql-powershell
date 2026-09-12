@@ -153,16 +153,23 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         public ServiceQuery? Service { get; set; }
 
         /// <summary>
-        /// Includes a nested <see cref="WorkflowTaskQuery"/> in the <see cref="WorkflowQuery"/>, allowing related <see cref="WorkflowTask"/> data to be retrieved as part of the query.
+        /// Includes a nested <see cref="TagQuery"/> in the <see cref="WorkflowQuery"/>, allowing related <see cref="Tag"/> data to be retrieved as part of the query.
         /// </summary>
         [Parameter(Mandatory = false, Position = 19, ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNull]
+        public TagQuery? Tags { get; set; }
+
+        /// <summary>
+        /// Includes a nested <see cref="WorkflowTaskQuery"/> in the <see cref="WorkflowQuery"/>, allowing related <see cref="WorkflowTask"/> data to be retrieved as part of the query.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 20, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public WorkflowTaskQuery? Tasks { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="WorkflowTemplateQuery"/> in the <see cref="WorkflowQuery"/>, allowing related <see cref="WorkflowTemplate"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 20, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 21, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public WorkflowTemplateQuery? Template { get; set; }
 
@@ -170,7 +177,7 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         /// Applies one or more <see cref="QueryFilter{WorkflowFilterField}"/> conditions to the <see cref="WorkflowQuery"/>.<br/>
         /// Filters restrict which <see cref="Workflow"/> data is returned from the Xurrent GraphQL API.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 21, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 22, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public QueryFilter<WorkflowFilterField>[]? Filters { get; set; }
 
@@ -178,7 +185,7 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         /// Adds a free-form search filter to the <see cref="WorkflowQuery"/>.<br/>
         /// This parameter enables simple text-based filtering of <see cref="Workflow"/> results.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 22, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 23, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public string? Search { get; set; }
 
@@ -186,7 +193,7 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         /// Filters the <see cref="Workflow"/> by custom fields marked as "Filterable" in their UI Extension.<br/>
         /// See the <see href="https://developer.xurrent.com/graphql/input_object/workflowcustomfilter/">Xurrent developer</see> site for details.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 23, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 24, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public CustomFilter[]? CustomFilters { get; set; }
 
@@ -253,6 +260,9 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
 
             if (Service is not null && MyInvocation.BoundParameters.ContainsKey(nameof(Service)))
                 query.SelectService(Service);
+
+            if (Tags is not null && MyInvocation.BoundParameters.ContainsKey(nameof(Tags)))
+                query.SelectTags(Tags);
 
             if (Tasks is not null && MyInvocation.BoundParameters.ContainsKey(nameof(Tasks)))
                 query.SelectTasks(Tasks);

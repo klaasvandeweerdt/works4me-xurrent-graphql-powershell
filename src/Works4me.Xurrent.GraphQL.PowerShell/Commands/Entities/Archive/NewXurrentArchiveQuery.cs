@@ -69,13 +69,6 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         public AccountQuery? Account { get; set; }
 
         /// <summary>
-        /// Includes a nested <see cref="CiStagedChangeQuery"/> in the <see cref="ArchiveQuery"/>, allowing related Archived data, cast to <see cref="CiStagedChange"/>, to be retrieved as part of the query.
-        /// </summary>
-        [Parameter(Mandatory = false, Position = 7, ValueFromPipelineByPropertyName = true)]
-        [ValidateNotNull]
-        public CiStagedChangeQuery? ArchivedAsCiStagedChange { get; set; }
-
-        /// <summary>
         /// Includes a nested <see cref="ConfigurationItemQuery"/> in the <see cref="ArchiveQuery"/>, allowing related Archived data, cast to <see cref="ConfigurationItem"/>, to be retrieved as part of the query.
         /// </summary>
         [Parameter(Mandatory = false, Position = 7, ValueFromPipelineByPropertyName = true)]
@@ -216,9 +209,6 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
 
             if (Account is not null && MyInvocation.BoundParameters.ContainsKey(nameof(Account)))
                 query.SelectAccount(Account);
-
-            if (ArchivedAsCiStagedChange is not null && MyInvocation.BoundParameters.ContainsKey(nameof(ArchivedAsCiStagedChange)))
-                query.SelectArchived(ArchivedAsCiStagedChange);
 
             if (ArchivedAsConfigurationItem is not null && MyInvocation.BoundParameters.ContainsKey(nameof(ArchivedAsConfigurationItem)))
                 query.SelectArchived(ArchivedAsConfigurationItem);

@@ -109,143 +109,149 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         public ProjectTaskAssignmentInput[]? NewAssignments { get; set; }
 
         /// <summary>
-        /// Used to provide information for the person to whom the project task is assigned. It is also used to provide a summary of the actions that have been taken to date and the results of these actions.
+        /// Tags to be added to the project task.
         /// </summary>
         [Parameter(Mandatory = false, Position = 15, ValueFromPipelineByPropertyName = true)]
+        public TagInput[]? NewTags { get; set; }
+
+        /// <summary>
+        /// Used to provide information for the person to whom the project task is assigned. It is also used to provide a summary of the actions that have been taken to date and the results of these actions.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 16, ValueFromPipelineByPropertyName = true)]
         public string? Note { get; set; }
 
         /// <summary>
         /// Identifier of the PDF design to link to the task.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 16, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 17, ValueFromPipelineByPropertyName = true)]
         public string? PdfDesignId { get; set; }
 
         /// <summary>
         /// The number of minutes the team is expected to spend working on the project task.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 17, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 18, ValueFromPipelineByPropertyName = true)]
         public long? PlannedEffort { get; set; }
 
         /// <summary>
         /// Identifiers of the predecessors of the project task.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 18, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 19, ValueFromPipelineByPropertyName = true)]
         public string[]? PredecessorIds { get; set; }
 
         /// <summary>
         /// The number of assignees who need to have provided their approval before the status of the project task gets updated to "Approved".
         /// </summary>
-        [Parameter(Mandatory = false, Position = 19, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 20, ValueFromPipelineByPropertyName = true)]
         public long? RequiredApprovals { get; set; }
 
         /// <summary>
         /// Skill pool that represents the specific expertise needed to complete the task.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 20, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 21, ValueFromPipelineByPropertyName = true)]
         public string? SkillPoolId { get; set; }
 
         /// <summary>
         /// An identifier for the client application submitting the resource or the name of an external system.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 21, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 22, ValueFromPipelineByPropertyName = true)]
         public string? Source { get; set; }
 
         /// <summary>
         /// The unique identifier of the resource in an external system.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 22, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 23, ValueFromPipelineByPropertyName = true)]
         public string? SourceID { get; set; }
 
         /// <summary>
         /// Only used when work on the project task may not start before a specific date and time.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 23, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 24, ValueFromPipelineByPropertyName = true)]
         public DateTime? StartAt { get; set; }
 
         /// <summary>
         /// The current status of the project task.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 24, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 25, ValueFromPipelineByPropertyName = true)]
         public ProjectTaskStatus? Status { get; set; }
 
         /// <summary>
         /// Identifiers of the successors of the project task.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 25, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 26, ValueFromPipelineByPropertyName = true)]
         public string[]? SuccessorIds { get; set; }
 
         /// <summary>
         /// The supplier organization that has been asked to assist with the completion of the project task.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 26, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 27, ValueFromPipelineByPropertyName = true)]
         public string? SupplierId { get; set; }
 
         /// <summary>
         /// The identifier under which the request to help with the execution of the project task has been registered at the supplier organization.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 27, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 28, ValueFromPipelineByPropertyName = true)]
         public string? SupplierRequestID { get; set; }
 
         /// <summary>
         /// The team to which the project task is to be assigned.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 28, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 29, ValueFromPipelineByPropertyName = true)]
         public string? TeamId { get; set; }
 
         /// <summary>
         /// The project task template that was used to register the project task.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 29, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 30, ValueFromPipelineByPropertyName = true)]
         public string? TemplateId { get; set; }
 
         /// <summary>
         /// The justification of the time spent.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 30, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 31, ValueFromPipelineByPropertyName = true)]
         public string? TimeEntryDescription { get; set; }
 
         /// <summary>
         /// The time that you have spent working on the request since you started to work on it or, if you already entered some time for this request, since you last added your time spent in it.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 31, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 32, ValueFromPipelineByPropertyName = true)]
         public long? TimeSpent { get; set; }
 
         /// <summary>
         /// The effort class that best reflects the type of effort for which time spent is being registered.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 32, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 33, ValueFromPipelineByPropertyName = true)]
         public string? TimeSpentEffortClassId { get; set; }
 
         /// <summary>
         /// Whether the project task is urgent.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 33, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 34, ValueFromPipelineByPropertyName = true)]
         public bool? Urgent { get; set; }
 
         /// <summary>
         /// The date and time at which the status of the project task is to be updated from waiting_for to assigned. This field is available only when the Status field is set to waiting_for.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 34, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 35, ValueFromPipelineByPropertyName = true)]
         public DateTime? WaitingUntil { get; set; }
 
         /// <summary>
         /// When set to true, the completion target of the project task is calculated using a 24x7 calendar rather than normal business hours.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 35, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 36, ValueFromPipelineByPropertyName = true)]
         public bool? WorkHoursAre24x7 { get; set; }
 
         /// <summary>
         /// Specifies the <see cref="ProjectTaskQuery"/> that defines which fields of the <see cref="ProjectTaskCreatePayload"/> are returned by the mutation.<br/>
         /// If omitted, a default selection is used.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 36, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 37, ValueFromPipelineByPropertyName = true)]
         public ProjectTaskQuery ResponseQuery { get; set; } = new();
 
         /// <summary>
         /// Specifies the <see cref="XurrentPowerShellClient"/> instance to use for execution.<br/>
         /// If omitted, the first created client instance or active connection will be used.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 37, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 38, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public XurrentPowerShellClient? Client { get; set; }
 
@@ -301,6 +307,9 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
 
             if (MyInvocation.BoundParameters.ContainsKey(nameof(NewAssignments)))
                 input.NewAssignments = NewAssignments is null ? new() : new(NewAssignments);
+
+            if (MyInvocation.BoundParameters.ContainsKey(nameof(NewTags)))
+                input.NewTags = NewTags is null ? new() : new(NewTags);
 
             if (MyInvocation.BoundParameters.ContainsKey(nameof(Note)))
                 input.Note = Note;

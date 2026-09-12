@@ -52,35 +52,65 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         public Uri? PictureUri { get; set; }
 
         /// <summary>
-        /// An identifier for the client application submitting the resource or the name of an external system.
+        /// Number of days before the end of support date to flag a configuration item for review.
         /// </summary>
         [Parameter(Mandatory = false, Position = 6, ValueFromPipelineByPropertyName = true)]
+        public long? ReviewEndOfSupportDays { get; set; }
+
+        /// <summary>
+        /// Number of days since the in use since date to flag a configuration item for review.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 7, ValueFromPipelineByPropertyName = true)]
+        public long? ReviewInUseSinceDays { get; set; }
+
+        /// <summary>
+        /// Number of days since last seen to flag a configuration item for review.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 8, ValueFromPipelineByPropertyName = true)]
+        public long? ReviewLastSeenDays { get; set; }
+
+        /// <summary>
+        /// Number of days before license expiry to flag a configuration item for review.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 9, ValueFromPipelineByPropertyName = true)]
+        public long? ReviewLicenseExpiryDays { get; set; }
+
+        /// <summary>
+        /// Number of days before warranty expiry to flag a configuration item for review.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 10, ValueFromPipelineByPropertyName = true)]
+        public long? ReviewWarrantyExpiryDays { get; set; }
+
+        /// <summary>
+        /// An identifier for the client application submitting the resource or the name of an external system.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 11, ValueFromPipelineByPropertyName = true)]
         public string? Source { get; set; }
 
         /// <summary>
         /// The unique identifier of the resource in an external system.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 7, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 12, ValueFromPipelineByPropertyName = true)]
         public string? SourceID { get; set; }
 
         /// <summary>
         /// UI extension that is to be applied to the record.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 8, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 13, ValueFromPipelineByPropertyName = true)]
         public string? UiExtensionId { get; set; }
 
         /// <summary>
         /// Specifies the <see cref="ProductCategoryQuery"/> that defines which fields of the <see cref="ProductCategoryCreatePayload"/> are returned by the mutation.<br/>
         /// If omitted, a default selection is used.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 9, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 14, ValueFromPipelineByPropertyName = true)]
         public ProductCategoryQuery ResponseQuery { get; set; } = new();
 
         /// <summary>
         /// Specifies the <see cref="XurrentPowerShellClient"/> instance to use for execution.<br/>
         /// If omitted, the first created client instance or active connection will be used.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 10, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 15, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public XurrentPowerShellClient? Client { get; set; }
 
@@ -109,6 +139,21 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
 
             if (MyInvocation.BoundParameters.ContainsKey(nameof(PictureUri)))
                 input.PictureUri = PictureUri;
+
+            if (MyInvocation.BoundParameters.ContainsKey(nameof(ReviewEndOfSupportDays)))
+                input.ReviewEndOfSupportDays = ReviewEndOfSupportDays;
+
+            if (MyInvocation.BoundParameters.ContainsKey(nameof(ReviewInUseSinceDays)))
+                input.ReviewInUseSinceDays = ReviewInUseSinceDays;
+
+            if (MyInvocation.BoundParameters.ContainsKey(nameof(ReviewLastSeenDays)))
+                input.ReviewLastSeenDays = ReviewLastSeenDays;
+
+            if (MyInvocation.BoundParameters.ContainsKey(nameof(ReviewLicenseExpiryDays)))
+                input.ReviewLicenseExpiryDays = ReviewLicenseExpiryDays;
+
+            if (MyInvocation.BoundParameters.ContainsKey(nameof(ReviewWarrantyExpiryDays)))
+                input.ReviewWarrantyExpiryDays = ReviewWarrantyExpiryDays;
 
             if (MyInvocation.BoundParameters.ContainsKey(nameof(Source)))
                 input.Source = Source;

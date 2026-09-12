@@ -154,7 +154,7 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         public ContactInput[]? NewContacts { get; set; }
 
         /// <summary>
-        /// An enabled OAuth person is mentionable and visible in suggest fields, just like a real person.
+        /// An enabled OAuth person is mentionable and visible in suggest fields, just like a real person. It cannot be selected as an email recipient, because it has no deliverable email address.
         /// </summary>
         [Parameter(Mandatory = false, Position = 23, ValueFromPipelineByPropertyName = true)]
         public bool? OauthPersonEnablement { get; set; }

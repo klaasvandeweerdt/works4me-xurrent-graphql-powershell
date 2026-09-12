@@ -42,11 +42,11 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         public OrganizationQuery? Organization { get; set; }
 
         /// <summary>
-        /// Includes a nested <see cref="VirtualAgentDesignQuery"/> in the <see cref="AccountQuery"/>, allowing related <see cref="VirtualAgentDesign"/> data to be retrieved as part of the query.
+        /// Includes a nested <see cref="SeraAiStudioQuery"/> in the <see cref="AccountQuery"/>, allowing related <see cref="SeraAiStudio"/> data to be retrieved as part of the query.
         /// </summary>
         [Parameter(Mandatory = false, Position = 4, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
-        public VirtualAgentDesignQuery? VirtualAgentDesign { get; set; }
+        public SeraAiStudioQuery? SeraAiStudio { get; set; }
 
         /// <summary>
         /// Executes the cmdlet processing logic.<br/>
@@ -65,8 +65,8 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
             if (Organization is not null && MyInvocation.BoundParameters.ContainsKey(nameof(Organization)))
                 query.SelectOrganization(Organization);
 
-            if (VirtualAgentDesign is not null && MyInvocation.BoundParameters.ContainsKey(nameof(VirtualAgentDesign)))
-                query.SelectVirtualAgentDesign(VirtualAgentDesign);
+            if (SeraAiStudio is not null && MyInvocation.BoundParameters.ContainsKey(nameof(SeraAiStudio)))
+                query.SelectSeraAiStudio(SeraAiStudio);
 
             query.Select(Properties);
             WriteObject(query);

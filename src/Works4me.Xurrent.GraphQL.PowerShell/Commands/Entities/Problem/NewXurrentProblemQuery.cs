@@ -181,37 +181,44 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         public OrganizationQuery? Supplier { get; set; }
 
         /// <summary>
-        /// Includes a nested <see cref="TeamQuery"/> in the <see cref="ProblemQuery"/>, allowing related <see cref="Team"/> data to be retrieved as part of the query.
+        /// Includes a nested <see cref="TagQuery"/> in the <see cref="ProblemQuery"/>, allowing related <see cref="Tag"/> data to be retrieved as part of the query.
         /// </summary>
         [Parameter(Mandatory = false, Position = 23, ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNull]
+        public TagQuery? Tags { get; set; }
+
+        /// <summary>
+        /// Includes a nested <see cref="TeamQuery"/> in the <see cref="ProblemQuery"/>, allowing related <see cref="Team"/> data to be retrieved as part of the query.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 24, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public TeamQuery? Team { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="TimeEntryQuery"/> in the <see cref="ProblemQuery"/>, allowing related <see cref="TimeEntry"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 24, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 25, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public TimeEntryQuery? TimeEntries { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="UiExtensionQuery"/> in the <see cref="ProblemQuery"/>, allowing related <see cref="UiExtension"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 25, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 26, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public UiExtensionQuery? UiExtension { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="AttachmentQuery"/> in the <see cref="ProblemQuery"/>, allowing related <see cref="Attachment"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 26, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 27, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public AttachmentQuery? WorkaroundAttachments { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="WorkflowQuery"/> in the <see cref="ProblemQuery"/>, allowing related <see cref="Workflow"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 27, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 28, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public WorkflowQuery? Workflow { get; set; }
 
@@ -219,7 +226,7 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         /// Applies one or more <see cref="QueryFilter{ProblemFilterField}"/> conditions to the <see cref="ProblemQuery"/>.<br/>
         /// Filters restrict which <see cref="Problem"/> data is returned from the Xurrent GraphQL API.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 28, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 29, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public QueryFilter<ProblemFilterField>[]? Filters { get; set; }
 
@@ -227,7 +234,7 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         /// Adds a free-form search filter to the <see cref="ProblemQuery"/>.<br/>
         /// This parameter enables simple text-based filtering of <see cref="Problem"/> results.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 29, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 30, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public string? Search { get; set; }
 
@@ -235,7 +242,7 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         /// Filters the <see cref="Problem"/> by custom fields marked as "Filterable" in their UI Extension.<br/>
         /// See the <see href="https://developer.xurrent.com/graphql/input_object/problemcustomfilter/">Xurrent developer</see> site for details.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 30, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 31, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public CustomFilter[]? CustomFilters { get; set; }
 
@@ -314,6 +321,9 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
 
             if (Supplier is not null && MyInvocation.BoundParameters.ContainsKey(nameof(Supplier)))
                 query.SelectSupplier(Supplier);
+
+            if (Tags is not null && MyInvocation.BoundParameters.ContainsKey(nameof(Tags)))
+                query.SelectTags(Tags);
 
             if (Team is not null && MyInvocation.BoundParameters.ContainsKey(nameof(Team)))
                 query.SelectTeam(Team);

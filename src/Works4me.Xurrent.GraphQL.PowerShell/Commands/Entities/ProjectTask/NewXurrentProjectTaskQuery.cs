@@ -181,23 +181,30 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         public OrganizationQuery? Supplier { get; set; }
 
         /// <summary>
-        /// Includes a nested <see cref="TeamQuery"/> in the <see cref="ProjectTaskQuery"/>, allowing related <see cref="Team"/> data to be retrieved as part of the query.
+        /// Includes a nested <see cref="TagQuery"/> in the <see cref="ProjectTaskQuery"/>, allowing related <see cref="Tag"/> data to be retrieved as part of the query.
         /// </summary>
         [Parameter(Mandatory = false, Position = 23, ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNull]
+        public TagQuery? Tags { get; set; }
+
+        /// <summary>
+        /// Includes a nested <see cref="TeamQuery"/> in the <see cref="ProjectTaskQuery"/>, allowing related <see cref="Team"/> data to be retrieved as part of the query.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 24, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public TeamQuery? Team { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="ProjectTaskTemplateQuery"/> in the <see cref="ProjectTaskQuery"/>, allowing related <see cref="ProjectTaskTemplate"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 24, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 25, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public ProjectTaskTemplateQuery? Template { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="TimeEntryQuery"/> in the <see cref="ProjectTaskQuery"/>, allowing related <see cref="TimeEntry"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 25, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 26, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public TimeEntryQuery? TimeEntries { get; set; }
 
@@ -205,7 +212,7 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         /// Applies one or more <see cref="QueryFilter{ProjectTaskFilterField}"/> conditions to the <see cref="ProjectTaskQuery"/>.<br/>
         /// Filters restrict which <see cref="ProjectTask"/> data is returned from the Xurrent GraphQL API.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 26, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 27, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public QueryFilter<ProjectTaskFilterField>[]? Filters { get; set; }
 
@@ -213,7 +220,7 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         /// Adds a free-form search filter to the <see cref="ProjectTaskQuery"/>.<br/>
         /// This parameter enables simple text-based filtering of <see cref="ProjectTask"/> results.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 27, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 28, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public string? Search { get; set; }
 
@@ -221,7 +228,7 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         /// Filters the <see cref="ProjectTask"/> by custom fields marked as "Filterable" in their UI Extension.<br/>
         /// See the <see href="https://developer.xurrent.com/graphql/input_object/projecttaskcustomfilter/">Xurrent developer</see> site for details.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 28, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 29, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public CustomFilter[]? CustomFilters { get; set; }
 
@@ -300,6 +307,9 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
 
             if (Supplier is not null && MyInvocation.BoundParameters.ContainsKey(nameof(Supplier)))
                 query.SelectSupplier(Supplier);
+
+            if (Tags is not null && MyInvocation.BoundParameters.ContainsKey(nameof(Tags)))
+                query.SelectTags(Tags);
 
             if (Team is not null && MyInvocation.BoundParameters.ContainsKey(nameof(Team)))
                 query.SelectTeam(Team);

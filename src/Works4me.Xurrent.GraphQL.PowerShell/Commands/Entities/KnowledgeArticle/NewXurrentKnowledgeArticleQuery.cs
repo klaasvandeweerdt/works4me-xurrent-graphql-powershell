@@ -97,51 +97,65 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         public AttachmentQuery? DescriptionAttachments { get; set; }
 
         /// <summary>
-        /// Includes a nested <see cref="AttachmentQuery"/> in the <see cref="KnowledgeArticleQuery"/>, allowing related <see cref="Attachment"/> data to be retrieved as part of the query.
+        /// Includes a nested <see cref="GoldenSetItemQuery"/> in the <see cref="KnowledgeArticleQuery"/>, allowing related <see cref="GoldenSetItem"/> data to be retrieved as part of the query.
         /// </summary>
         [Parameter(Mandatory = false, Position = 11, ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNull]
+        public GoldenSetItemQuery? GoldenSetItems { get; set; }
+
+        /// <summary>
+        /// Includes a nested <see cref="AttachmentQuery"/> in the <see cref="KnowledgeArticleQuery"/>, allowing related <see cref="Attachment"/> data to be retrieved as part of the query.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 12, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public AttachmentQuery? InstructionsAttachments { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="RequestQuery"/> in the <see cref="KnowledgeArticleQuery"/>, allowing related <see cref="Request"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 12, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 13, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public RequestQuery? Requests { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="ServiceQuery"/> in the <see cref="KnowledgeArticleQuery"/>, allowing related <see cref="Service"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 13, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 14, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public ServiceQuery? Service { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="ServiceInstanceQuery"/> in the <see cref="KnowledgeArticleQuery"/>, allowing related <see cref="ServiceInstance"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 14, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 15, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public ServiceInstanceQuery? ServiceInstances { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="KnowledgeArticleTemplateQuery"/> in the <see cref="KnowledgeArticleQuery"/>, allowing related <see cref="KnowledgeArticleTemplate"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 15, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 16, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public KnowledgeArticleTemplateQuery? Template { get; set; }
 
         /// <summary>
+        /// Includes a nested <see cref="TranslationProvenanceQuery"/> in the <see cref="KnowledgeArticleQuery"/>, allowing related <see cref="TranslationProvenance"/> data to be retrieved as part of the query.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 17, ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNull]
+        public TranslationProvenanceQuery? TranslationProvenance { get; set; }
+
+        /// <summary>
         /// Includes a nested <see cref="TranslationQuery"/> in the <see cref="KnowledgeArticleQuery"/>, allowing related <see cref="Translation"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 16, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 18, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public TranslationQuery? Translations { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="PersonQuery"/> in the <see cref="KnowledgeArticleQuery"/>, allowing related <see cref="Person"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 17, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 19, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public PersonQuery? UpdatedBy { get; set; }
 
@@ -149,7 +163,7 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         /// Applies one or more <see cref="QueryFilter{KnowledgeArticleFilterField}"/> conditions to the <see cref="KnowledgeArticleQuery"/>.<br/>
         /// Filters restrict which <see cref="KnowledgeArticle"/> data is returned from the Xurrent GraphQL API.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 18, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 20, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public QueryFilter<KnowledgeArticleFilterField>[]? Filters { get; set; }
 
@@ -157,7 +171,7 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         /// Adds a free-form search filter to the <see cref="KnowledgeArticleQuery"/>.<br/>
         /// This parameter enables simple text-based filtering of <see cref="KnowledgeArticle"/> results.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 19, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 21, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public string? Search { get; set; }
 
@@ -165,7 +179,7 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         /// Filters the <see cref="KnowledgeArticle"/> by custom fields marked as "Filterable" in their UI Extension.<br/>
         /// See the <see href="https://developer.xurrent.com/graphql/input_object/knowledgearticlecustomfilter/">Xurrent developer</see> site for details.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 20, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 22, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public CustomFilter[]? CustomFilters { get; set; }
 
@@ -209,6 +223,9 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
             if (DescriptionAttachments is not null && MyInvocation.BoundParameters.ContainsKey(nameof(DescriptionAttachments)))
                 query.SelectDescriptionAttachments(DescriptionAttachments);
 
+            if (GoldenSetItems is not null && MyInvocation.BoundParameters.ContainsKey(nameof(GoldenSetItems)))
+                query.SelectGoldenSetItems(GoldenSetItems);
+
             if (InstructionsAttachments is not null && MyInvocation.BoundParameters.ContainsKey(nameof(InstructionsAttachments)))
                 query.SelectInstructionsAttachments(InstructionsAttachments);
 
@@ -223,6 +240,9 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
 
             if (Template is not null && MyInvocation.BoundParameters.ContainsKey(nameof(Template)))
                 query.SelectTemplate(Template);
+
+            if (TranslationProvenance is not null && MyInvocation.BoundParameters.ContainsKey(nameof(TranslationProvenance)))
+                query.SelectTranslationProvenance(TranslationProvenance);
 
             if (Translations is not null && MyInvocation.BoundParameters.ContainsKey(nameof(Translations)))
                 query.SelectTranslations(Translations);
