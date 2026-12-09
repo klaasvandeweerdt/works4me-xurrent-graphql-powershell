@@ -83,10 +83,17 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         public ProjectTaskTemplateRelationQuery? TaskTemplateRelations { get; set; }
 
         /// <summary>
+        /// Includes a nested <see cref="TranslationQuery"/> in the <see cref="ProjectTemplateQuery"/>, allowing related <see cref="Translation"/> data to be retrieved as part of the query.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 9, ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNull]
+        public TranslationQuery? Translations { get; set; }
+
+        /// <summary>
         /// Applies one or more <see cref="QueryFilter{ProjectTemplateFilterField}"/> conditions to the <see cref="ProjectTemplateQuery"/>.<br/>
         /// Filters restrict which <see cref="ProjectTemplate"/> data is returned from the Xurrent GraphQL API.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 9, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 10, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public QueryFilter<ProjectTemplateFilterField>[]? Filters { get; set; }
 
@@ -94,7 +101,7 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         /// Adds a free-form search filter to the <see cref="ProjectTemplateQuery"/>.<br/>
         /// This parameter enables simple text-based filtering of <see cref="ProjectTemplate"/> results.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 10, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 11, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public string? Search { get; set; }
 
@@ -131,6 +138,9 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
 
             if (TaskTemplateRelations is not null && MyInvocation.BoundParameters.ContainsKey(nameof(TaskTemplateRelations)))
                 query.SelectTaskTemplateRelations(TaskTemplateRelations);
+
+            if (Translations is not null && MyInvocation.BoundParameters.ContainsKey(nameof(Translations)))
+                query.SelectTranslations(Translations);
 
             if (Filters is not null && MyInvocation.BoundParameters.ContainsKey(nameof(Filters)))
             {

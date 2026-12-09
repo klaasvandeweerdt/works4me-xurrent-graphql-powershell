@@ -118,6 +118,20 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         public ProductCategoryQuery? OwnerAsProductCategory { get; set; }
 
         /// <summary>
+        /// Includes a nested <see cref="ProjectTaskTemplateQuery"/> in the <see cref="TranslationQuery"/>, allowing related Owner data, cast to <see cref="ProjectTaskTemplate"/>, to be retrieved as part of the query.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 7, ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNull]
+        public ProjectTaskTemplateQuery? OwnerAsProjectTaskTemplate { get; set; }
+
+        /// <summary>
+        /// Includes a nested <see cref="ProjectTemplateQuery"/> in the <see cref="TranslationQuery"/>, allowing related Owner data, cast to <see cref="ProjectTemplate"/>, to be retrieved as part of the query.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 7, ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNull]
+        public ProjectTemplateQuery? OwnerAsProjectTemplate { get; set; }
+
+        /// <summary>
         /// Includes a nested <see cref="RequestTemplateQuery"/> in the <see cref="TranslationQuery"/>, allowing related Owner data, cast to <see cref="RequestTemplate"/>, to be retrieved as part of the query.
         /// </summary>
         [Parameter(Mandatory = false, Position = 7, ValueFromPipelineByPropertyName = true)]
@@ -137,6 +151,13 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         [Parameter(Mandatory = false, Position = 7, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public RiskSeverityQuery? OwnerAsRiskSeverity { get; set; }
+
+        /// <summary>
+        /// Includes a nested <see cref="SelfServiceDesignQuery"/> in the <see cref="TranslationQuery"/>, allowing related Owner data, cast to <see cref="SelfServiceDesign"/>, to be retrieved as part of the query.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 7, ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNull]
+        public SelfServiceDesignQuery? OwnerAsSelfServiceDesign { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="ServiceCategoryQuery"/> in the <see cref="TranslationQuery"/>, allowing related Owner data, cast to <see cref="ServiceCategory"/>, to be retrieved as part of the query.
@@ -287,6 +308,12 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
             if (OwnerAsProductCategory is not null && MyInvocation.BoundParameters.ContainsKey(nameof(OwnerAsProductCategory)))
                 query.SelectOwner(OwnerAsProductCategory);
 
+            if (OwnerAsProjectTaskTemplate is not null && MyInvocation.BoundParameters.ContainsKey(nameof(OwnerAsProjectTaskTemplate)))
+                query.SelectOwner(OwnerAsProjectTaskTemplate);
+
+            if (OwnerAsProjectTemplate is not null && MyInvocation.BoundParameters.ContainsKey(nameof(OwnerAsProjectTemplate)))
+                query.SelectOwner(OwnerAsProjectTemplate);
+
             if (OwnerAsRequestTemplate is not null && MyInvocation.BoundParameters.ContainsKey(nameof(OwnerAsRequestTemplate)))
                 query.SelectOwner(OwnerAsRequestTemplate);
 
@@ -295,6 +322,9 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
 
             if (OwnerAsRiskSeverity is not null && MyInvocation.BoundParameters.ContainsKey(nameof(OwnerAsRiskSeverity)))
                 query.SelectOwner(OwnerAsRiskSeverity);
+
+            if (OwnerAsSelfServiceDesign is not null && MyInvocation.BoundParameters.ContainsKey(nameof(OwnerAsSelfServiceDesign)))
+                query.SelectOwner(OwnerAsSelfServiceDesign);
 
             if (OwnerAsServiceCategory is not null && MyInvocation.BoundParameters.ContainsKey(nameof(OwnerAsServiceCategory)))
                 query.SelectOwner(OwnerAsServiceCategory);

@@ -34,7 +34,7 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         /// </summary>
         [Parameter(Mandatory = false, Position = 2, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
-        public DefaultView? View { get; set; }
+        public CustomCollectionView? View { get; set; }
 
         /// <summary>
         /// Specifies the field used to order <see cref="CustomCollection"/> results in the <see cref="CustomCollectionQuery"/>.<br/>

@@ -64,6 +64,13 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         public SeraAiStudioQuery? SeraAiStudio { get; set; }
 
         /// <summary>
+        /// Includes a nested <see cref="AccountQuery"/> in the <see cref="GoldenSetItemQuery"/>, allowing related <see cref="Account"/> data to be retrieved as part of the query.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 6, ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNull]
+        public AccountQuery? SupportDomainAccount { get; set; }
+
+        /// <summary>
         /// Executes the cmdlet processing logic.<br/>
         /// Builds a <see cref="GoldenSetItemQuery"/> based on the provided parameters and writes the configured query object to the pipeline.<br/>
         /// </summary>
@@ -88,6 +95,9 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
 
             if (SeraAiStudio is not null && MyInvocation.BoundParameters.ContainsKey(nameof(SeraAiStudio)))
                 query.SelectSeraAiStudio(SeraAiStudio);
+
+            if (SupportDomainAccount is not null && MyInvocation.BoundParameters.ContainsKey(nameof(SupportDomainAccount)))
+                query.SelectSupportDomainAccount(SupportDomainAccount);
 
             query.Select(Properties);
             WriteObject(query);

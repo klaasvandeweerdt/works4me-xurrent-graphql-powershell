@@ -27,9 +27,16 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         public AccountQuery? Account { get; set; }
 
         /// <summary>
-        /// Includes a nested <see cref="TranslationQuery"/> in the <see cref="AccountDesignQuery"/>, allowing related <see cref="Translation"/> data to be retrieved as part of the query.
+        /// Includes a nested <see cref="ColorPaletteQuery"/> in the <see cref="AccountDesignQuery"/>, allowing related <see cref="ColorPalette"/> data to be retrieved as part of the query.
         /// </summary>
         [Parameter(Mandatory = false, Position = 2, ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNull]
+        public ColorPaletteQuery? ColorPalette { get; set; }
+
+        /// <summary>
+        /// Includes a nested <see cref="TranslationQuery"/> in the <see cref="AccountDesignQuery"/>, allowing related <see cref="Translation"/> data to be retrieved as part of the query.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 3, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public TranslationQuery? Translations { get; set; }
 
@@ -43,6 +50,9 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
 
             if (Account is not null && MyInvocation.BoundParameters.ContainsKey(nameof(Account)))
                 query.SelectAccount(Account);
+
+            if (ColorPalette is not null && MyInvocation.BoundParameters.ContainsKey(nameof(ColorPalette)))
+                query.SelectColorPalette(ColorPalette);
 
             if (Translations is not null && MyInvocation.BoundParameters.ContainsKey(nameof(Translations)))
                 query.SelectTranslations(Translations);

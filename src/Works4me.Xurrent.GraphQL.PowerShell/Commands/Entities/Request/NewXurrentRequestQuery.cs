@@ -265,30 +265,37 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         public TeamQuery? Team { get; set; }
 
         /// <summary>
-        /// Includes a nested <see cref="RequestTemplateQuery"/> in the <see cref="RequestQuery"/>, allowing related <see cref="RequestTemplate"/> data to be retrieved as part of the query.
+        /// Includes a nested <see cref="TeamInvolvementQuery"/> in the <see cref="RequestQuery"/>, allowing related <see cref="TeamInvolvement"/> data to be retrieved as part of the query.
         /// </summary>
         [Parameter(Mandatory = false, Position = 35, ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNull]
+        public TeamInvolvementQuery? TeamInvolvements { get; set; }
+
+        /// <summary>
+        /// Includes a nested <see cref="RequestTemplateQuery"/> in the <see cref="RequestQuery"/>, allowing related <see cref="RequestTemplate"/> data to be retrieved as part of the query.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 36, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public RequestTemplateQuery? Template { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="TimeEntryQuery"/> in the <see cref="RequestQuery"/>, allowing related <see cref="TimeEntry"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 36, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 37, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public TimeEntryQuery? TimeEntries { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="WatchQuery"/> in the <see cref="RequestQuery"/>, allowing related <see cref="Watch"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 37, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 38, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public WatchQuery? Watches { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="WorkflowQuery"/> in the <see cref="RequestQuery"/>, allowing related <see cref="Workflow"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 38, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 39, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public WorkflowQuery? Workflow { get; set; }
 
@@ -296,7 +303,7 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         /// Applies one or more <see cref="QueryFilter{RequestFilterField}"/> conditions to the <see cref="RequestQuery"/>.<br/>
         /// Filters restrict which <see cref="Request"/> data is returned from the Xurrent GraphQL API.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 39, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 40, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public QueryFilter<RequestFilterField>[]? Filters { get; set; }
 
@@ -304,7 +311,7 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         /// Adds a free-form search filter to the <see cref="RequestQuery"/>.<br/>
         /// This parameter enables simple text-based filtering of <see cref="Request"/> results.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 40, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 41, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public string? Search { get; set; }
 
@@ -312,7 +319,7 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         /// Filters the <see cref="Request"/> by custom fields marked as "Filterable" in their UI Extension.<br/>
         /// See the <see href="https://developer.xurrent.com/graphql/input_object/requestcustomfilter/">Xurrent developer</see> site for details.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 41, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 42, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public CustomFilter[]? CustomFilters { get; set; }
 
@@ -427,6 +434,9 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
 
             if (Team is not null && MyInvocation.BoundParameters.ContainsKey(nameof(Team)))
                 query.SelectTeam(Team);
+
+            if (TeamInvolvements is not null && MyInvocation.BoundParameters.ContainsKey(nameof(TeamInvolvements)))
+                query.SelectTeamInvolvements(TeamInvolvements);
 
             if (Template is not null && MyInvocation.BoundParameters.ContainsKey(nameof(Template)))
                 query.SelectTemplate(Template);

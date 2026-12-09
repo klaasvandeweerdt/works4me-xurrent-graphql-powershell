@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Management.Automation;
+using System.Numerics;
 using Works4me.Xurrent.GraphQL.Mutations;
 using Works4me.Xurrent.GraphQL.PowerShell.Client;
 
@@ -187,108 +188,115 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         /// The amount of RAM (in GB) of this configuration item.
         /// </summary>
         [Parameter(Mandatory = false, Position = 26, ValueFromPipelineByPropertyName = true)]
+        [Obsolete("Use `ramBytes` instead.")]
         public decimal? RamAmount { get; set; }
+
+        /// <summary>
+        /// The amount of RAM (in bytes) of this configuration item.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 27, ValueFromPipelineByPropertyName = true)]
+        public BigInteger? RamBytes { get; set; }
 
         /// <summary>
         /// Recurrence for maintenance of the configuration item.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 27, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 28, ValueFromPipelineByPropertyName = true)]
         public RecurrenceInput? Recurrence { get; set; }
 
         /// <summary>
         /// Any additional information about the configuration item that might prove useful. When creating a new CI and a value is not specified for this field, it is set to the remarks of the CI's product.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 28, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 29, ValueFromPipelineByPropertyName = true)]
         public string? Remarks { get; set; }
 
         /// <summary>
         /// The attachments used in the remarks field.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 29, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 30, ValueFromPipelineByPropertyName = true)]
         public AttachmentInput[]? RemarksAttachments { get; set; }
 
         /// <summary>
         /// The Rule set field is automatically set to the rule set of product category, except when the CI is a license certificate, in which case the rule set is license_certificate.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 30, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 31, ValueFromPipelineByPropertyName = true)]
         public ProductCategoryRuleSet? RuleSet { get; set; }
 
         /// <summary>
         /// Serial number of the configuration item. The concatenation of product's' brand and serialNr must be unique within a Xurrent account.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 31, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 32, ValueFromPipelineByPropertyName = true)]
         public string? SerialNr { get; set; }
 
         /// <summary>
         /// Which service instance(s) the configuration item is, or will be, a part of. When creating a new CI and a value is not specified for this field, it is set to the service of the CI's product.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 32, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 33, ValueFromPipelineByPropertyName = true)]
         public string? ServiceId { get; set; }
 
         /// <summary>
         /// Identifiers of the service instances of this configuration item.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 33, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 34, ValueFromPipelineByPropertyName = true)]
         public string[]? ServiceInstanceIds { get; set; }
 
         /// <summary>
         /// Where the CI is located, if it concerns a hardware CI.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 34, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 35, ValueFromPipelineByPropertyName = true)]
         public string? SiteId { get; set; }
 
         /// <summary>
         /// true for license certificates that may only be used at one or more specific locations.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 35, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 36, ValueFromPipelineByPropertyName = true)]
         public bool? SiteLicense { get; set; }
 
         /// <summary>
         /// An identifier for the client application submitting the resource or the name of an external system.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 36, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 37, ValueFromPipelineByPropertyName = true)]
         public string? Source { get; set; }
 
         /// <summary>
         /// The unique identifier of the resource in an external system.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 37, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 38, ValueFromPipelineByPropertyName = true)]
         public string? SourceID { get; set; }
 
         /// <summary>
         /// Identifier of the supplier from which the configuration item (CI) has been obtained. When creating a new CI and a value is not specified for this field, it is set to the supplier of the CI's product.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 38, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 39, ValueFromPipelineByPropertyName = true)]
         public string? SupplierId { get; set; }
 
         /// <summary>
         /// Identifier of the team responsible for supporting the configuration item and maintaining its information in the configuration management database (CMDB). When creating a new CI and a value is not specified for this field, it is set to the support team of the CI's product. Optional when status of CI equals "Removed", required otherwise.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 39, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 40, ValueFromPipelineByPropertyName = true)]
         public string? SupportTeamId { get; set; }
 
         /// <summary>
         /// System identifier of the configuration item.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 40, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 41, ValueFromPipelineByPropertyName = true)]
         public string? SystemID { get; set; }
 
         /// <summary>
         /// true for license certificates that are not valid indefinitely.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 41, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 42, ValueFromPipelineByPropertyName = true)]
         public bool? TemporaryLicense { get; set; }
 
         /// <summary>
         /// Identifiers of the users of this configuration item.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 42, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 43, ValueFromPipelineByPropertyName = true)]
         public string[]? UserIds { get; set; }
 
         /// <summary>
         /// The date through which the warranty coverage for the configuration item is valid. The warranty expires at the end of this day.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 43, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 44, ValueFromPipelineByPropertyName = true)]
 #if NET6_0_OR_GREATER
                 public DateOnly? WarrantyExpiryDate { get; set; }
 #else
@@ -298,27 +306,27 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         /// <summary>
         /// The person who will be responsible for coordinating the workflows that will be generated automatically in accordance with the recurrence schedule.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 44, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 45, ValueFromPipelineByPropertyName = true)]
         public string? WorkflowManagerId { get; set; }
 
         /// <summary>
         /// The workflow template that is used to periodically maintain the configuration item.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 45, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 46, ValueFromPipelineByPropertyName = true)]
         public string? WorkflowTemplateId { get; set; }
 
         /// <summary>
         /// Specifies the <see cref="ConfigurationItemQuery"/> that defines which fields of the <see cref="ConfigurationItemCreatePayload"/> are returned by the mutation.<br/>
         /// If omitted, a default selection is used.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 46, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 47, ValueFromPipelineByPropertyName = true)]
         public ConfigurationItemQuery ResponseQuery { get; set; } = new();
 
         /// <summary>
         /// Specifies the <see cref="XurrentPowerShellClient"/> instance to use for execution.<br/>
         /// If omitted, the first created client instance or active connection will be used.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 47, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 48, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public XurrentPowerShellClient? Client { get; set; }
 
@@ -408,8 +416,16 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
             if (MyInvocation.BoundParameters.ContainsKey(nameof(PurchaseValueCurrency)))
                 input.PurchaseValueCurrency = PurchaseValueCurrency;
 
+#pragma warning disable CS0618
             if (MyInvocation.BoundParameters.ContainsKey(nameof(RamAmount)))
+            {
                 input.RamAmount = RamAmount;
+                WriteWarning("RamAmount is deprecated: Use `ramBytes` instead.");
+            };
+#pragma warning restore CS0618
+
+            if (MyInvocation.BoundParameters.ContainsKey(nameof(RamBytes)))
+                input.RamBytes = RamBytes;
 
             if (MyInvocation.BoundParameters.ContainsKey(nameof(Recurrence)))
                 input.Recurrence = Recurrence;

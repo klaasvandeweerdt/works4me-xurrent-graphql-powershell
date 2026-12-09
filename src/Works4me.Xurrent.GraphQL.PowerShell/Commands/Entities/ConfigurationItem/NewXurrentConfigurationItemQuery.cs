@@ -97,128 +97,149 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         public AttachmentQuery? CustomFieldsAttachments { get; set; }
 
         /// <summary>
-        /// Includes a nested <see cref="OrganizationQuery"/> in the <see cref="ConfigurationItemQuery"/>, allowing related <see cref="Organization"/> data to be retrieved as part of the query.
+        /// Includes a nested <see cref="ConfigurationItemDriveQuery"/> in the <see cref="ConfigurationItemQuery"/>, allowing related <see cref="ConfigurationItemDrive"/> data to be retrieved as part of the query.
         /// </summary>
         [Parameter(Mandatory = false, Position = 11, ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNull]
+        public ConfigurationItemDriveQuery? Drives { get; set; }
+
+        /// <summary>
+        /// Includes a nested <see cref="OrganizationQuery"/> in the <see cref="ConfigurationItemQuery"/>, allowing related <see cref="Organization"/> data to be retrieved as part of the query.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 12, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public OrganizationQuery? FinancialOwner { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="InvoiceQuery"/> in the <see cref="ConfigurationItemQuery"/>, allowing related <see cref="Invoice"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 12, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 13, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public InvoiceQuery? Invoices { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="SiteQuery"/> in the <see cref="ConfigurationItemQuery"/>, allowing related <see cref="Site"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 13, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 14, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public SiteQuery? LicensedSites { get; set; }
 
         /// <summary>
+        /// Includes a nested <see cref="ConfigurationItemMemoryModuleQuery"/> in the <see cref="ConfigurationItemQuery"/>, allowing related <see cref="ConfigurationItemMemoryModule"/> data to be retrieved as part of the query.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 15, ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNull]
+        public ConfigurationItemMemoryModuleQuery? MemoryModules { get; set; }
+
+        /// <summary>
+        /// Includes a nested <see cref="ConfigurationItemNetworkInterfaceQuery"/> in the <see cref="ConfigurationItemQuery"/>, allowing related <see cref="ConfigurationItemNetworkInterface"/> data to be retrieved as part of the query.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 16, ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNull]
+        public ConfigurationItemNetworkInterfaceQuery? NetworkInterfaces { get; set; }
+
+        /// <summary>
         /// Includes a nested <see cref="ConfigurationItemQuery"/> in the <see cref="ConfigurationItemQuery"/>, allowing related <see cref="ConfigurationItem"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 14, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 17, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public ConfigurationItemQuery? OperatingSystem { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="ProblemQuery"/> in the <see cref="ConfigurationItemQuery"/>, allowing related <see cref="Problem"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 15, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 18, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public ProblemQuery? Problems { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="ProductQuery"/> in the <see cref="ConfigurationItemQuery"/>, allowing related <see cref="Product"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 16, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 19, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public ProductQuery? Product { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="RecurrenceQuery"/> in the <see cref="ConfigurationItemQuery"/>, allowing related <see cref="Recurrence"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 17, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 20, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public RecurrenceQuery? Recurrence { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="AttachmentQuery"/> in the <see cref="ConfigurationItemQuery"/>, allowing related <see cref="Attachment"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 18, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 21, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public AttachmentQuery? RemarksAttachments { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="RequestQuery"/> in the <see cref="ConfigurationItemQuery"/>, allowing related <see cref="Request"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 19, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 22, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public RequestQuery? Requests { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="ServiceQuery"/> in the <see cref="ConfigurationItemQuery"/>, allowing related <see cref="Service"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 20, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 23, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public ServiceQuery? Service { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="ServiceInstanceQuery"/> in the <see cref="ConfigurationItemQuery"/>, allowing related <see cref="ServiceInstance"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 21, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 24, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public ServiceInstanceQuery? ServiceInstances { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="SiteQuery"/> in the <see cref="ConfigurationItemQuery"/>, allowing related <see cref="Site"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 22, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 25, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public SiteQuery? Site { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="OrganizationQuery"/> in the <see cref="ConfigurationItemQuery"/>, allowing related <see cref="Organization"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 23, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 26, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public OrganizationQuery? Supplier { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="AccountQuery"/> in the <see cref="ConfigurationItemQuery"/>, allowing related <see cref="Account"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 24, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 27, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public AccountQuery? SupportAccount { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="TeamQuery"/> in the <see cref="ConfigurationItemQuery"/>, allowing related <see cref="Team"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 25, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 28, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public TeamQuery? SupportTeam { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="PersonQuery"/> in the <see cref="ConfigurationItemQuery"/>, allowing related <see cref="Person"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 26, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 29, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public PersonQuery? Users { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="PersonQuery"/> in the <see cref="ConfigurationItemQuery"/>, allowing related <see cref="Person"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 27, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 30, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public PersonQuery? WorkflowManager { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="WorkflowTemplateQuery"/> in the <see cref="ConfigurationItemQuery"/>, allowing related <see cref="WorkflowTemplate"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 28, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 31, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public WorkflowTemplateQuery? WorkflowTemplate { get; set; }
 
@@ -226,7 +247,7 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         /// Applies one or more <see cref="QueryFilter{ConfigurationItemFilterField}"/> conditions to the <see cref="ConfigurationItemQuery"/>.<br/>
         /// Filters restrict which <see cref="ConfigurationItem"/> data is returned from the Xurrent GraphQL API.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 29, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 32, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public QueryFilter<ConfigurationItemFilterField>[]? Filters { get; set; }
 
@@ -234,7 +255,7 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         /// Adds a free-form search filter to the <see cref="ConfigurationItemQuery"/>.<br/>
         /// This parameter enables simple text-based filtering of <see cref="ConfigurationItem"/> results.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 30, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 33, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public string? Search { get; set; }
 
@@ -242,7 +263,7 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         /// Filters the <see cref="ConfigurationItem"/> by custom fields marked as "Filterable" in their UI Extension.<br/>
         /// See the <see href="https://developer.xurrent.com/graphql/input_object/configurationitemcustomfilter/">Xurrent developer</see> site for details.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 31, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 34, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public CustomFilter[]? CustomFilters { get; set; }
 
@@ -286,6 +307,9 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
             if (CustomFieldsAttachments is not null && MyInvocation.BoundParameters.ContainsKey(nameof(CustomFieldsAttachments)))
                 query.SelectCustomFieldsAttachments(CustomFieldsAttachments);
 
+            if (Drives is not null && MyInvocation.BoundParameters.ContainsKey(nameof(Drives)))
+                query.SelectDrives(Drives);
+
             if (FinancialOwner is not null && MyInvocation.BoundParameters.ContainsKey(nameof(FinancialOwner)))
                 query.SelectFinancialOwner(FinancialOwner);
 
@@ -294,6 +318,12 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
 
             if (LicensedSites is not null && MyInvocation.BoundParameters.ContainsKey(nameof(LicensedSites)))
                 query.SelectLicensedSites(LicensedSites);
+
+            if (MemoryModules is not null && MyInvocation.BoundParameters.ContainsKey(nameof(MemoryModules)))
+                query.SelectMemoryModules(MemoryModules);
+
+            if (NetworkInterfaces is not null && MyInvocation.BoundParameters.ContainsKey(nameof(NetworkInterfaces)))
+                query.SelectNetworkInterfaces(NetworkInterfaces);
 
             if (OperatingSystem is not null && MyInvocation.BoundParameters.ContainsKey(nameof(OperatingSystem)))
                 query.SelectOperatingSystem(OperatingSystem);

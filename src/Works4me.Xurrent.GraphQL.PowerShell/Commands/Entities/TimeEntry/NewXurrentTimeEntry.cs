@@ -21,27 +21,33 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         public long TimeSpent { get; set; } = 0;
 
         /// <summary>
-        /// A unique identifier for the client performing the mutation.
+        /// Identifier of the request, problem, task or project task on which the time was spent. Exactly one of assignmentId and timeAllocationId must be provided.
         /// </summary>
         [Parameter(Mandatory = false, Position = 1, ValueFromPipelineByPropertyName = true)]
+        public string? AssignmentId { get; set; }
+
+        /// <summary>
+        /// A unique identifier for the client performing the mutation.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 2, ValueFromPipelineByPropertyName = true)]
         public string? ClientMutationId { get; set; }
 
         /// <summary>
         /// Whether the time entry should be considered a correction for a time entry that was registered for a date that has already been locked.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 2, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 3, ValueFromPipelineByPropertyName = true)]
         public bool? Correction { get; set; }
 
         /// <summary>
         /// Identifier of the organization for which the time was spent.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 3, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 4, ValueFromPipelineByPropertyName = true)]
         public string? CustomerId { get; set; }
 
         /// <summary>
         /// The date on which the time was spent.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 4, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 5, ValueFromPipelineByPropertyName = true)]
 #if NET6_0_OR_GREATER
                 public DateOnly? Date { get; set; }
 #else
@@ -49,89 +55,89 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
 #endif
 
         /// <summary>
-        /// Automatically checked after the time entry has been deleted. The data of a deleted time entry that is older than 3 months can no longer be retrieved.
+        /// Deprecated, this input is ignored. Use timeEntryDelete to delete a time entry.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 5, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 6, ValueFromPipelineByPropertyName = true)]
         public bool? Deleted { get; set; }
 
         /// <summary>
         /// A short description of the time spent. This field is available and required only when the Description required box is checked in the selected time allocation.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 6, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 7, ValueFromPipelineByPropertyName = true)]
         public string? Description { get; set; }
 
         /// <summary>
         /// Identifier of the effort class that best reflects the type of effort for which time spent is being registered.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 7, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 8, ValueFromPipelineByPropertyName = true)]
         public string? EffortClassId { get; set; }
 
         /// <summary>
         /// Identifier of the note the time entry is linked to.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 8, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 9, ValueFromPipelineByPropertyName = true)]
         public string? NoteId { get; set; }
 
         /// <summary>
         /// Identifier of the organization to which the person was linked when the time entry was created.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 9, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 10, ValueFromPipelineByPropertyName = true)]
         public string? OrganizationId { get; set; }
 
         /// <summary>
         /// Identifier of the person who spent the time.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 10, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 11, ValueFromPipelineByPropertyName = true)]
         public string? PersonId { get; set; }
 
         /// <summary>
         /// Identifier of the service for which the time was spent.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 11, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 12, ValueFromPipelineByPropertyName = true)]
         public string? ServiceId { get; set; }
 
         /// <summary>
         /// An identifier for the client application submitting the resource or the name of an external system.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 12, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 13, ValueFromPipelineByPropertyName = true)]
         public string? Source { get; set; }
 
         /// <summary>
         /// The unique identifier of the resource in an external system.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 13, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 14, ValueFromPipelineByPropertyName = true)]
         public string? SourceID { get; set; }
 
         /// <summary>
         /// The start time of the work.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 14, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 15, ValueFromPipelineByPropertyName = true)]
         public DateTime? StartedAt { get; set; }
 
         /// <summary>
         /// Identifier of the team the person of the time entry was a member of while the work was performed.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 15, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 16, ValueFromPipelineByPropertyName = true)]
         public string? TeamId { get; set; }
 
         /// <summary>
         /// Identifier of the time allocation on which the time was spent. Only the time allocations that are linked to the person’s organization can be selected.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 16, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 17, ValueFromPipelineByPropertyName = true)]
         public string? TimeAllocationId { get; set; }
 
         /// <summary>
         /// Specifies the <see cref="TimeEntryQuery"/> that defines which fields of the <see cref="TimeEntryCreatePayload"/> are returned by the mutation.<br/>
         /// If omitted, a default selection is used.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 17, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 18, ValueFromPipelineByPropertyName = true)]
         public TimeEntryQuery ResponseQuery { get; set; } = new();
 
         /// <summary>
         /// Specifies the <see cref="XurrentPowerShellClient"/> instance to use for execution.<br/>
         /// If omitted, the first created client instance or active connection will be used.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 18, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 19, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public XurrentPowerShellClient? Client { get; set; }
 
@@ -145,6 +151,9 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
 
             if (MyInvocation.BoundParameters.ContainsKey(nameof(TimeSpent)))
                 input.TimeSpent = TimeSpent;
+
+            if (MyInvocation.BoundParameters.ContainsKey(nameof(AssignmentId)))
+                input.AssignmentId = AssignmentId;
 
             if (MyInvocation.BoundParameters.ContainsKey(nameof(ClientMutationId)))
                 input.ClientMutationId = ClientMutationId;

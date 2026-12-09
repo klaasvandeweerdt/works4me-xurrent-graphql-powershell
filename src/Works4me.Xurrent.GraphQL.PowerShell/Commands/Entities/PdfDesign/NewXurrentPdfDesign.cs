@@ -14,17 +14,18 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
     public class NewXurrentPdfDesign : XurrentCmdletBase
     {
         /// <summary>
-        /// Name of the design.
-        /// </summary>
-        [Parameter(Mandatory = true, Position = 0, ValueFromPipelineByPropertyName = true)]
-        [ValidateNotNullOrEmpty]
-        public string Name { get; set; } = string.Empty;
-
-        /// <summary>
         /// Category of the design.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 1, ValueFromPipelineByPropertyName = true)]
-        public PdfDesignCategory? Category { get; set; }
+        [Parameter(Mandatory = true, Position = 0, ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNull]
+        public PdfDesignCategory Category { get; set; }
+
+        /// <summary>
+        /// Name of the design.
+        /// </summary>
+        [Parameter(Mandatory = true, Position = 1, ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNullOrEmpty]
+        public string Name { get; set; } = string.Empty;
 
         /// <summary>
         /// A unique identifier for the client performing the mutation.
@@ -97,11 +98,11 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         {
             PdfDesignCreateInput input = new();
 
-            if (MyInvocation.BoundParameters.ContainsKey(nameof(Name)))
-                input.Name = Name;
-
             if (MyInvocation.BoundParameters.ContainsKey(nameof(Category)))
                 input.Category = Category;
+
+            if (MyInvocation.BoundParameters.ContainsKey(nameof(Name)))
+                input.Name = Name;
 
             if (MyInvocation.BoundParameters.ContainsKey(nameof(ClientMutationId)))
                 input.ClientMutationId = ClientMutationId;

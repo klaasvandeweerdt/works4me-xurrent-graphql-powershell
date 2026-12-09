@@ -69,23 +69,65 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         public AccountQuery? Account { get; set; }
 
         /// <summary>
-        /// Includes a nested <see cref="ProductQuery"/> in the <see cref="ProductCategoryQuery"/>, allowing related <see cref="Product"/> data to be retrieved as part of the query.
+        /// Includes a nested <see cref="UiExtensionQuery"/> in the <see cref="ProductCategoryQuery"/>, allowing related <see cref="UiExtension"/> data to be retrieved as part of the query.
         /// </summary>
         [Parameter(Mandatory = false, Position = 7, ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNull]
+        public UiExtensionQuery? CiUiExtension { get; set; }
+
+        /// <summary>
+        /// Includes a nested <see cref="ProductQuery"/> in the <see cref="ProductCategoryQuery"/>, allowing related <see cref="Product"/> data to be retrieved as part of the query.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 8, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public ProductQuery? Products { get; set; }
 
         /// <summary>
+        /// Includes a nested <see cref="RequestTemplateQuery"/> in the <see cref="ProductCategoryQuery"/>, allowing related <see cref="RequestTemplate"/> data to be retrieved as part of the query.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 9, ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNull]
+        public RequestTemplateQuery? ReviewEndOfSupportTemplate { get; set; }
+
+        /// <summary>
+        /// Includes a nested <see cref="RequestTemplateQuery"/> in the <see cref="ProductCategoryQuery"/>, allowing related <see cref="RequestTemplate"/> data to be retrieved as part of the query.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 10, ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNull]
+        public RequestTemplateQuery? ReviewInUseSinceTemplate { get; set; }
+
+        /// <summary>
+        /// Includes a nested <see cref="RequestTemplateQuery"/> in the <see cref="ProductCategoryQuery"/>, allowing related <see cref="RequestTemplate"/> data to be retrieved as part of the query.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 11, ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNull]
+        public RequestTemplateQuery? ReviewLastSeenTemplate { get; set; }
+
+        /// <summary>
+        /// Includes a nested <see cref="RequestTemplateQuery"/> in the <see cref="ProductCategoryQuery"/>, allowing related <see cref="RequestTemplate"/> data to be retrieved as part of the query.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 12, ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNull]
+        public RequestTemplateQuery? ReviewLicenseExpiryTemplate { get; set; }
+
+        /// <summary>
+        /// Includes a nested <see cref="RequestTemplateQuery"/> in the <see cref="ProductCategoryQuery"/>, allowing related <see cref="RequestTemplate"/> data to be retrieved as part of the query.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 13, ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNull]
+        public RequestTemplateQuery? ReviewWarrantyExpiryTemplate { get; set; }
+
+        /// <summary>
         /// Includes a nested <see cref="TranslationQuery"/> in the <see cref="ProductCategoryQuery"/>, allowing related <see cref="Translation"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 8, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 14, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public TranslationQuery? Translations { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="UiExtensionQuery"/> in the <see cref="ProductCategoryQuery"/>, allowing related <see cref="UiExtension"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 9, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 15, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public UiExtensionQuery? UiExtension { get; set; }
 
@@ -93,7 +135,7 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         /// Applies one or more <see cref="QueryFilter{ProductCategoryFilterField}"/> conditions to the <see cref="ProductCategoryQuery"/>.<br/>
         /// Filters restrict which <see cref="ProductCategory"/> data is returned from the Xurrent GraphQL API.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 10, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 16, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public QueryFilter<ProductCategoryFilterField>[]? Filters { get; set; }
 
@@ -101,7 +143,7 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         /// Adds a free-form search filter to the <see cref="ProductCategoryQuery"/>.<br/>
         /// This parameter enables simple text-based filtering of <see cref="ProductCategory"/> results.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 11, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 17, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public string? Search { get; set; }
 
@@ -133,8 +175,26 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
             if (Account is not null && MyInvocation.BoundParameters.ContainsKey(nameof(Account)))
                 query.SelectAccount(Account);
 
+            if (CiUiExtension is not null && MyInvocation.BoundParameters.ContainsKey(nameof(CiUiExtension)))
+                query.SelectCiUiExtension(CiUiExtension);
+
             if (Products is not null && MyInvocation.BoundParameters.ContainsKey(nameof(Products)))
                 query.SelectProducts(Products);
+
+            if (ReviewEndOfSupportTemplate is not null && MyInvocation.BoundParameters.ContainsKey(nameof(ReviewEndOfSupportTemplate)))
+                query.SelectReviewEndOfSupportTemplate(ReviewEndOfSupportTemplate);
+
+            if (ReviewInUseSinceTemplate is not null && MyInvocation.BoundParameters.ContainsKey(nameof(ReviewInUseSinceTemplate)))
+                query.SelectReviewInUseSinceTemplate(ReviewInUseSinceTemplate);
+
+            if (ReviewLastSeenTemplate is not null && MyInvocation.BoundParameters.ContainsKey(nameof(ReviewLastSeenTemplate)))
+                query.SelectReviewLastSeenTemplate(ReviewLastSeenTemplate);
+
+            if (ReviewLicenseExpiryTemplate is not null && MyInvocation.BoundParameters.ContainsKey(nameof(ReviewLicenseExpiryTemplate)))
+                query.SelectReviewLicenseExpiryTemplate(ReviewLicenseExpiryTemplate);
+
+            if (ReviewWarrantyExpiryTemplate is not null && MyInvocation.BoundParameters.ContainsKey(nameof(ReviewWarrantyExpiryTemplate)))
+                query.SelectReviewWarrantyExpiryTemplate(ReviewWarrantyExpiryTemplate);
 
             if (Translations is not null && MyInvocation.BoundParameters.ContainsKey(nameof(Translations)))
                 query.SelectTranslations(Translations);

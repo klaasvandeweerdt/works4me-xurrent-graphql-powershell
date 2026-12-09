@@ -104,121 +104,142 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         public AttachmentQuery? CustomFieldsAttachments { get; set; }
 
         /// <summary>
-        /// Includes a nested <see cref="KnowledgeArticleQuery"/> in the <see cref="ProblemQuery"/>, allowing related <see cref="KnowledgeArticle"/> data to be retrieved as part of the query.
+        /// Includes a nested <see cref="AttachmentQuery"/> in the <see cref="ProblemQuery"/>, allowing related <see cref="Attachment"/> data to be retrieved as part of the query.
         /// </summary>
         [Parameter(Mandatory = false, Position = 12, ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNull]
+        public AttachmentQuery? CustomerResolutionAttachments { get; set; }
+
+        /// <summary>
+        /// Includes a nested <see cref="KnowledgeArticleQuery"/> in the <see cref="ProblemQuery"/>, allowing related <see cref="KnowledgeArticle"/> data to be retrieved as part of the query.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 13, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public KnowledgeArticleQuery? KnowledgeArticle { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="PersonQuery"/> in the <see cref="ProblemQuery"/>, allowing related <see cref="Person"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 13, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 14, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public PersonQuery? Manager { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="PersonQuery"/> in the <see cref="ProblemQuery"/>, allowing related <see cref="Person"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 14, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 15, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public PersonQuery? Member { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="NoteQuery"/> in the <see cref="ProblemQuery"/>, allowing related <see cref="Note"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 15, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 16, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public NoteQuery? Notes { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="ProductBacklogQuery"/> in the <see cref="ProblemQuery"/>, allowing related <see cref="ProductBacklog"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 16, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 17, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public ProductBacklogQuery? ProductBacklog { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="ProjectQuery"/> in the <see cref="ProblemQuery"/>, allowing related <see cref="Project"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 17, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 18, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public ProjectQuery? Project { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="RequestQuery"/> in the <see cref="ProblemQuery"/>, allowing related <see cref="Request"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 18, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 19, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public RequestQuery? Requests { get; set; }
 
         /// <summary>
+        /// Includes a nested <see cref="AttachmentQuery"/> in the <see cref="ProblemQuery"/>, allowing related <see cref="Attachment"/> data to be retrieved as part of the query.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 20, ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNull]
+        public AttachmentQuery? ResolutionAttachments { get; set; }
+
+        /// <summary>
         /// Includes a nested <see cref="ServiceQuery"/> in the <see cref="ProblemQuery"/>, allowing related <see cref="Service"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 19, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 21, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public ServiceQuery? Service { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="ServiceInstanceQuery"/> in the <see cref="ProblemQuery"/>, allowing related <see cref="ServiceInstance"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 20, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 22, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public ServiceInstanceQuery? ServiceInstances { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="SprintBacklogItemQuery"/> in the <see cref="ProblemQuery"/>, allowing related <see cref="SprintBacklogItem"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 21, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 23, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public SprintBacklogItemQuery? SprintBacklogItems { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="OrganizationQuery"/> in the <see cref="ProblemQuery"/>, allowing related <see cref="Organization"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 22, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 24, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public OrganizationQuery? Supplier { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="TagQuery"/> in the <see cref="ProblemQuery"/>, allowing related <see cref="Tag"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 23, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 25, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public TagQuery? Tags { get; set; }
 
         /// <summary>
+        /// Includes a nested <see cref="ProblemTaskQuery"/> in the <see cref="ProblemQuery"/>, allowing related <see cref="ProblemTask"/> data to be retrieved as part of the query.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 26, ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNull]
+        public ProblemTaskQuery? Tasks { get; set; }
+
+        /// <summary>
         /// Includes a nested <see cref="TeamQuery"/> in the <see cref="ProblemQuery"/>, allowing related <see cref="Team"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 24, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 27, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public TeamQuery? Team { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="TimeEntryQuery"/> in the <see cref="ProblemQuery"/>, allowing related <see cref="TimeEntry"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 25, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 28, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public TimeEntryQuery? TimeEntries { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="UiExtensionQuery"/> in the <see cref="ProblemQuery"/>, allowing related <see cref="UiExtension"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 26, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 29, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public UiExtensionQuery? UiExtension { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="AttachmentQuery"/> in the <see cref="ProblemQuery"/>, allowing related <see cref="Attachment"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 27, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 30, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public AttachmentQuery? WorkaroundAttachments { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="WorkflowQuery"/> in the <see cref="ProblemQuery"/>, allowing related <see cref="Workflow"/> data to be retrieved as part of the query.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 28, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 31, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public WorkflowQuery? Workflow { get; set; }
 
@@ -226,7 +247,7 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         /// Applies one or more <see cref="QueryFilter{ProblemFilterField}"/> conditions to the <see cref="ProblemQuery"/>.<br/>
         /// Filters restrict which <see cref="Problem"/> data is returned from the Xurrent GraphQL API.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 29, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 32, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public QueryFilter<ProblemFilterField>[]? Filters { get; set; }
 
@@ -234,7 +255,7 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         /// Adds a free-form search filter to the <see cref="ProblemQuery"/>.<br/>
         /// This parameter enables simple text-based filtering of <see cref="Problem"/> results.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 30, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 33, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public string? Search { get; set; }
 
@@ -242,7 +263,7 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         /// Filters the <see cref="Problem"/> by custom fields marked as "Filterable" in their UI Extension.<br/>
         /// See the <see href="https://developer.xurrent.com/graphql/input_object/problemcustomfilter/">Xurrent developer</see> site for details.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 31, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 34, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public CustomFilter[]? CustomFilters { get; set; }
 
@@ -289,6 +310,9 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
             if (CustomFieldsAttachments is not null && MyInvocation.BoundParameters.ContainsKey(nameof(CustomFieldsAttachments)))
                 query.SelectCustomFieldsAttachments(CustomFieldsAttachments);
 
+            if (CustomerResolutionAttachments is not null && MyInvocation.BoundParameters.ContainsKey(nameof(CustomerResolutionAttachments)))
+                query.SelectCustomerResolutionAttachments(CustomerResolutionAttachments);
+
             if (KnowledgeArticle is not null && MyInvocation.BoundParameters.ContainsKey(nameof(KnowledgeArticle)))
                 query.SelectKnowledgeArticle(KnowledgeArticle);
 
@@ -310,6 +334,9 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
             if (Requests is not null && MyInvocation.BoundParameters.ContainsKey(nameof(Requests)))
                 query.SelectRequests(Requests);
 
+            if (ResolutionAttachments is not null && MyInvocation.BoundParameters.ContainsKey(nameof(ResolutionAttachments)))
+                query.SelectResolutionAttachments(ResolutionAttachments);
+
             if (Service is not null && MyInvocation.BoundParameters.ContainsKey(nameof(Service)))
                 query.SelectService(Service);
 
@@ -324,6 +351,9 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
 
             if (Tags is not null && MyInvocation.BoundParameters.ContainsKey(nameof(Tags)))
                 query.SelectTags(Tags);
+
+            if (Tasks is not null && MyInvocation.BoundParameters.ContainsKey(nameof(Tasks)))
+                query.SelectTasks(Tasks);
 
             if (Team is not null && MyInvocation.BoundParameters.ContainsKey(nameof(Team)))
                 query.SelectTeam(Team);

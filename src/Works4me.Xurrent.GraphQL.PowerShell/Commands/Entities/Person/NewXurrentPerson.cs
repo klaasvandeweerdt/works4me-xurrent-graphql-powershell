@@ -94,180 +94,186 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         public string? EmployeeID { get; set; }
 
         /// <summary>
-        /// Whether team notifications should be excluded from all notifications.
+        /// Whether notifications about a mention of one of the person's teams should be excluded from all notifications.
         /// </summary>
         [Parameter(Mandatory = false, Position = 13, ValueFromPipelineByPropertyName = true)]
+        public bool? ExcludeGroupMentionNotifications { get; set; }
+
+        /// <summary>
+        /// Whether team notifications should be excluded from all notifications.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 14, ValueFromPipelineByPropertyName = true)]
         public bool? ExcludeTeamNotifications { get; set; }
 
         /// <summary>
         /// Any additional information about the person that might prove useful.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 14, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 15, ValueFromPipelineByPropertyName = true)]
         public string? Information { get; set; }
 
         /// <summary>
         /// The attachments used in the information field.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 15, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 16, ValueFromPipelineByPropertyName = true)]
         public AttachmentInput[]? InformationAttachments { get; set; }
 
         /// <summary>
         /// The person's job title.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 16, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 17, ValueFromPipelineByPropertyName = true)]
         public string? JobTitle { get; set; }
 
         /// <summary>
         /// The language preference of the person.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 17, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 18, ValueFromPipelineByPropertyName = true)]
         public string? Language { get; set; }
 
         /// <summary>
         /// The name or number of the room, cubicle or area where the person has his/her primary work space.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 18, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 19, ValueFromPipelineByPropertyName = true)]
         public string? Location { get; set; }
 
         /// <summary>
         /// The manager or supervisor to whom the person reports.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 19, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 20, ValueFromPipelineByPropertyName = true)]
         public string? ManagerId { get; set; }
 
         /// <summary>
         /// Permissions for specific accounts of this person to add or update. Permissions for other accounts will not be altered.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 20, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 21, ValueFromPipelineByPropertyName = true)]
         public PermissionInput[]? NewAccountPermissions { get; set; }
 
         /// <summary>
         /// New or updated addresses of this person.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 21, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 22, ValueFromPipelineByPropertyName = true)]
         public AddressInput[]? NewAddresses { get; set; }
 
         /// <summary>
         /// New or updated contacts of this person.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 22, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 23, ValueFromPipelineByPropertyName = true)]
         public ContactInput[]? NewContacts { get; set; }
 
         /// <summary>
         /// An enabled OAuth person is mentionable and visible in suggest fields, just like a real person. It cannot be selected as an email recipient, because it has no deliverable email address.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 23, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 24, ValueFromPipelineByPropertyName = true)]
         public bool? OauthPersonEnablement { get; set; }
 
         /// <summary>
         /// The organization for which the person works as an employee or long-term contractor.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 24, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 25, ValueFromPipelineByPropertyName = true)]
         public string? OrganizationId { get; set; }
 
         /// <summary>
         /// Permissions of this person. These will overwrite all existing permissions of this person.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 25, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 26, ValueFromPipelineByPropertyName = true)]
         public PermissionInput[]? Permissions { get; set; }
 
         /// <summary>
         /// The hyperlink to the image file for the record. This may be a 'data URL', allowing the image to be supplied directly without requiring a separate upload first.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 26, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 27, ValueFromPipelineByPropertyName = true)]
         public Uri? PictureUri { get; set; }
 
         /// <summary>
         /// Indicates when to send email notifications to the person.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 27, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 28, ValueFromPipelineByPropertyName = true)]
         public PersonSendEmailNotifications? SendEmailNotifications { get; set; }
 
         /// <summary>
         /// Indicates when to show a notification popup to the person.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 28, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 29, ValueFromPipelineByPropertyName = true)]
         public PersonShowNotificationPopup? ShowNotificationPopup { get; set; }
 
         /// <summary>
         /// Where the person is stationed.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 29, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 30, ValueFromPipelineByPropertyName = true)]
         public string? SiteId { get; set; }
 
         /// <summary>
         /// Skill pools this person belongs to.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 30, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 31, ValueFromPipelineByPropertyName = true)]
         public string[]? SkillPoolIds { get; set; }
 
         /// <summary>
         /// An identifier for the client application submitting the resource or the name of an external system.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 31, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 32, ValueFromPipelineByPropertyName = true)]
         public string? Source { get; set; }
 
         /// <summary>
         /// The unique identifier of the resource in an external system.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 32, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 33, ValueFromPipelineByPropertyName = true)]
         public string? SourceID { get; set; }
 
         /// <summary>
         /// A number or code that a service desk analyst can ask the person for when the person contacts the service desk for support.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 33, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 34, ValueFromPipelineByPropertyName = true)]
         public string? SupportID { get; set; }
 
         /// <summary>
         /// Teams this person belongs to.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 34, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 35, ValueFromPipelineByPropertyName = true)]
         public string[]? TeamIds { get; set; }
 
         /// <summary>
         /// Whether the person prefers to see times displayed within the Xurrent service in the 24-hour format or not (in which case the 12-hour format is applied).
         /// </summary>
-        [Parameter(Mandatory = false, Position = 35, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 36, ValueFromPipelineByPropertyName = true)]
         public bool? TimeFormat24h { get; set; }
 
         /// <summary>
         /// The time zone in which the person normally resides.<br/>
         /// The list with possible values is available on the Xurrent developer site.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 36, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 37, ValueFromPipelineByPropertyName = true)]
         public string? TimeZone { get; set; }
 
         /// <summary>
         /// UI extension that is to be applied to the record.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 37, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 38, ValueFromPipelineByPropertyName = true)]
         public string? UiExtensionId { get; set; }
 
         /// <summary>
         /// Whether the person is a very important person.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 38, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 39, ValueFromPipelineByPropertyName = true)]
         public bool? Vip { get; set; }
 
         /// <summary>
         /// Calendar that represents the work hours of the person.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 39, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 40, ValueFromPipelineByPropertyName = true)]
         public string? WorkHoursId { get; set; }
 
         /// <summary>
         /// Specifies the <see cref="PersonQuery"/> that defines which fields of the <see cref="PersonCreatePayload"/> are returned by the mutation.<br/>
         /// If omitted, a default selection is used.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 40, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 41, ValueFromPipelineByPropertyName = true)]
         public PersonQuery ResponseQuery { get; set; } = new();
 
         /// <summary>
         /// Specifies the <see cref="XurrentPowerShellClient"/> instance to use for execution.<br/>
         /// If omitted, the first created client instance or active connection will be used.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 41, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 42, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public XurrentPowerShellClient? Client { get; set; }
 
@@ -317,6 +323,9 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
 
             if (MyInvocation.BoundParameters.ContainsKey(nameof(EmployeeID)))
                 input.EmployeeID = EmployeeID;
+
+            if (MyInvocation.BoundParameters.ContainsKey(nameof(ExcludeGroupMentionNotifications)))
+                input.ExcludeGroupMentionNotifications = ExcludeGroupMentionNotifications;
 
             if (MyInvocation.BoundParameters.ContainsKey(nameof(ExcludeTeamNotifications)))
                 input.ExcludeTeamNotifications = ExcludeTeamNotifications;

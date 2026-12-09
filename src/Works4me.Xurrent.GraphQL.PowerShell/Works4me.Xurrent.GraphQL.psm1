@@ -31,7 +31,8 @@ else {
     switch ($PSVersionTable.PSVersion) {
         { $_.Major -eq 7 -and $_.Minor -eq 4 } { $tfm = 'net8.0'; break }
         { $_.Major -eq 7 -and $_.Minor -eq 5 } { $tfm = 'net9.0'; break }
-        { $_.Major -eq 7 -and $_.Minor -ge 6 } { $tfm = 'net10.0'; break }
+        { $_.Major -eq 7 -and $_.Minor -eq 6 } { $tfm = 'net10.0'; break }
+        { $_.Major -eq 7 -and $_.Minor -ge 7 } { $tfm = 'net11.0'; break }
         default {
             throw "Unsupported PowerShell version: $($PSVersionTable.PSVersion)"
         }

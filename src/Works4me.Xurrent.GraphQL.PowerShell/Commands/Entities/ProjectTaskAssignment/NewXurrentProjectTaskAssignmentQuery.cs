@@ -42,7 +42,7 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         /// </summary>
         [Parameter(Mandatory = false, Position = 3, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
-        public DefaultOrderField? OrderBy { get; set; }
+        public ProjectTaskAssignmentOrderField? OrderBy { get; set; }
 
         /// <summary>
         /// Specifies the sort direction when ordering <see cref="ProjectTaskAssignment"/> results.<br/>

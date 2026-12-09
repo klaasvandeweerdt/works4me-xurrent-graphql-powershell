@@ -153,6 +153,20 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         public ClosureCodeQuery? SelectedRecordsAsClosureCode { get; set; }
 
         /// <summary>
+        /// Includes a nested <see cref="ColorPaletteQuery"/> in the <see cref="SyncSetQuery"/>, allowing related SelectedRecords data, cast to <see cref="ColorPalette"/>, to be retrieved as part of the query.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 9, ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNull]
+        public ColorPaletteQuery? SelectedRecordsAsColorPalette { get; set; }
+
+        /// <summary>
+        /// Includes a nested <see cref="ConfigurationItemNetworkInterfaceCategoryQuery"/> in the <see cref="SyncSetQuery"/>, allowing related SelectedRecords data, cast to <see cref="ConfigurationItemNetworkInterfaceCategory"/>, to be retrieved as part of the query.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 9, ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNull]
+        public ConfigurationItemNetworkInterfaceCategoryQuery? SelectedRecordsAsConfigurationItemNetworkInterfaceCategory { get; set; }
+
+        /// <summary>
         /// Includes a nested <see cref="ConfigurationItemQuery"/> in the <see cref="SyncSetQuery"/>, allowing related SelectedRecords data, cast to <see cref="ConfigurationItem"/>, to be retrieved as part of the query.
         /// </summary>
         [Parameter(Mandatory = false, Position = 9, ValueFromPipelineByPropertyName = true)]
@@ -270,6 +284,13 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         [Parameter(Mandatory = false, Position = 9, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public ProblemQuery? SelectedRecordsAsProblem { get; set; }
+
+        /// <summary>
+        /// Includes a nested <see cref="ProblemTaskQuery"/> in the <see cref="SyncSetQuery"/>, allowing related SelectedRecords data, cast to <see cref="ProblemTask"/>, to be retrieved as part of the query.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 9, ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNull]
+        public ProblemTaskQuery? SelectedRecordsAsProblemTask { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="ProductBacklogQuery"/> in the <see cref="SyncSetQuery"/>, allowing related SelectedRecords data, cast to <see cref="ProductBacklog"/>, to be retrieved as part of the query.
@@ -396,6 +417,13 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         [Parameter(Mandatory = false, Position = 9, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public ScrumWorkspaceQuery? SelectedRecordsAsScrumWorkspace { get; set; }
+
+        /// <summary>
+        /// Includes a nested <see cref="SelfServiceDesignQuery"/> in the <see cref="SyncSetQuery"/>, allowing related SelectedRecords data, cast to <see cref="SelfServiceDesign"/>, to be retrieved as part of the query.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 9, ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNull]
+        public SelfServiceDesignQuery? SelectedRecordsAsSelfServiceDesign { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="SeraAiStudioQuery"/> in the <see cref="SyncSetQuery"/>, allowing related SelectedRecords data, cast to <see cref="SeraAiStudio"/>, to be retrieved as part of the query.
@@ -721,6 +749,12 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
             if (SelectedRecordsAsClosureCode is not null && MyInvocation.BoundParameters.ContainsKey(nameof(SelectedRecordsAsClosureCode)))
                 query.SelectSelectedRecords(SelectedRecordsAsClosureCode);
 
+            if (SelectedRecordsAsColorPalette is not null && MyInvocation.BoundParameters.ContainsKey(nameof(SelectedRecordsAsColorPalette)))
+                query.SelectSelectedRecords(SelectedRecordsAsColorPalette);
+
+            if (SelectedRecordsAsConfigurationItemNetworkInterfaceCategory is not null && MyInvocation.BoundParameters.ContainsKey(nameof(SelectedRecordsAsConfigurationItemNetworkInterfaceCategory)))
+                query.SelectSelectedRecords(SelectedRecordsAsConfigurationItemNetworkInterfaceCategory);
+
             if (SelectedRecordsAsConfigurationItem is not null && MyInvocation.BoundParameters.ContainsKey(nameof(SelectedRecordsAsConfigurationItem)))
                 query.SelectSelectedRecords(SelectedRecordsAsConfigurationItem);
 
@@ -771,6 +805,9 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
 
             if (SelectedRecordsAsProblem is not null && MyInvocation.BoundParameters.ContainsKey(nameof(SelectedRecordsAsProblem)))
                 query.SelectSelectedRecords(SelectedRecordsAsProblem);
+
+            if (SelectedRecordsAsProblemTask is not null && MyInvocation.BoundParameters.ContainsKey(nameof(SelectedRecordsAsProblemTask)))
+                query.SelectSelectedRecords(SelectedRecordsAsProblemTask);
 
             if (SelectedRecordsAsProductBacklog is not null && MyInvocation.BoundParameters.ContainsKey(nameof(SelectedRecordsAsProductBacklog)))
                 query.SelectSelectedRecords(SelectedRecordsAsProductBacklog);
@@ -825,6 +862,9 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
 
             if (SelectedRecordsAsScrumWorkspace is not null && MyInvocation.BoundParameters.ContainsKey(nameof(SelectedRecordsAsScrumWorkspace)))
                 query.SelectSelectedRecords(SelectedRecordsAsScrumWorkspace);
+
+            if (SelectedRecordsAsSelfServiceDesign is not null && MyInvocation.BoundParameters.ContainsKey(nameof(SelectedRecordsAsSelfServiceDesign)))
+                query.SelectSelectedRecords(SelectedRecordsAsSelfServiceDesign);
 
             if (SelectedRecordsAsSeraAiStudio is not null && MyInvocation.BoundParameters.ContainsKey(nameof(SelectedRecordsAsSeraAiStudio)))
                 query.SelectSelectedRecords(SelectedRecordsAsSeraAiStudio);

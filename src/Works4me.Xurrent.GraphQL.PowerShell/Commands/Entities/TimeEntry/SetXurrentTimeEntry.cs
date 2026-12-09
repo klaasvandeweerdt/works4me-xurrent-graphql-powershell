@@ -49,7 +49,7 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
 #endif
 
         /// <summary>
-        /// Automatically checked after the time entry has been deleted. The data of a deleted time entry that is older than 3 months can no longer be retrieved.
+        /// Deprecated, this input is ignored. Use timeEntryDelete to delete a time entry.
         /// </summary>
         [Parameter(Mandatory = false, Position = 5, ValueFromPipelineByPropertyName = true)]
         public bool? Deleted { get; set; }

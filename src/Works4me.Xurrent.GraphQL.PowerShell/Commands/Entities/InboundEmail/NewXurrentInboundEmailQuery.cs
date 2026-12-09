@@ -41,6 +41,13 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         public ProblemQuery? RecordAsProblem { get; set; }
 
         /// <summary>
+        /// Includes a nested <see cref="ProblemTaskQuery"/> in the <see cref="InboundEmailQuery"/>, allowing related Record data, cast to <see cref="ProblemTask"/>, to be retrieved as part of the query.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 3, ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNull]
+        public ProblemTaskQuery? RecordAsProblemTask { get; set; }
+
+        /// <summary>
         /// Includes a nested <see cref="ProjectQuery"/> in the <see cref="InboundEmailQuery"/>, allowing related Record data, cast to <see cref="Project"/>, to be retrieved as part of the query.
         /// </summary>
         [Parameter(Mandatory = false, Position = 3, ValueFromPipelineByPropertyName = true)]
@@ -112,6 +119,9 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
 
             if (RecordAsProblem is not null && MyInvocation.BoundParameters.ContainsKey(nameof(RecordAsProblem)))
                 query.SelectRecord(RecordAsProblem);
+
+            if (RecordAsProblemTask is not null && MyInvocation.BoundParameters.ContainsKey(nameof(RecordAsProblemTask)))
+                query.SelectRecord(RecordAsProblemTask);
 
             if (RecordAsProject is not null && MyInvocation.BoundParameters.ContainsKey(nameof(RecordAsProject)))
                 query.SelectRecord(RecordAsProject);

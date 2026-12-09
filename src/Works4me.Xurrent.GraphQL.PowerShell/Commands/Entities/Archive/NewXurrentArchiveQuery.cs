@@ -69,6 +69,27 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         public AccountQuery? Account { get; set; }
 
         /// <summary>
+        /// Includes a nested <see cref="ConfigurationItemDriveQuery"/> in the <see cref="ArchiveQuery"/>, allowing related Archived data, cast to <see cref="ConfigurationItemDrive"/>, to be retrieved as part of the query.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 7, ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNull]
+        public ConfigurationItemDriveQuery? ArchivedAsConfigurationItemDrive { get; set; }
+
+        /// <summary>
+        /// Includes a nested <see cref="ConfigurationItemMemoryModuleQuery"/> in the <see cref="ArchiveQuery"/>, allowing related Archived data, cast to <see cref="ConfigurationItemMemoryModule"/>, to be retrieved as part of the query.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 7, ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNull]
+        public ConfigurationItemMemoryModuleQuery? ArchivedAsConfigurationItemMemoryModule { get; set; }
+
+        /// <summary>
+        /// Includes a nested <see cref="ConfigurationItemNetworkInterfaceQuery"/> in the <see cref="ArchiveQuery"/>, allowing related Archived data, cast to <see cref="ConfigurationItemNetworkInterface"/>, to be retrieved as part of the query.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 7, ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNull]
+        public ConfigurationItemNetworkInterfaceQuery? ArchivedAsConfigurationItemNetworkInterface { get; set; }
+
+        /// <summary>
         /// Includes a nested <see cref="ConfigurationItemQuery"/> in the <see cref="ArchiveQuery"/>, allowing related Archived data, cast to <see cref="ConfigurationItem"/>, to be retrieved as part of the query.
         /// </summary>
         [Parameter(Mandatory = false, Position = 7, ValueFromPipelineByPropertyName = true)]
@@ -88,6 +109,13 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         [Parameter(Mandatory = false, Position = 7, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public ProblemQuery? ArchivedAsProblem { get; set; }
+
+        /// <summary>
+        /// Includes a nested <see cref="ProblemTaskQuery"/> in the <see cref="ArchiveQuery"/>, allowing related Archived data, cast to <see cref="ProblemTask"/>, to be retrieved as part of the query.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 7, ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNull]
+        public ProblemTaskQuery? ArchivedAsProblemTask { get; set; }
 
         /// <summary>
         /// Includes a nested <see cref="ProjectQuery"/> in the <see cref="ArchiveQuery"/>, allowing related Archived data, cast to <see cref="Project"/>, to be retrieved as part of the query.
@@ -210,6 +238,15 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
             if (Account is not null && MyInvocation.BoundParameters.ContainsKey(nameof(Account)))
                 query.SelectAccount(Account);
 
+            if (ArchivedAsConfigurationItemDrive is not null && MyInvocation.BoundParameters.ContainsKey(nameof(ArchivedAsConfigurationItemDrive)))
+                query.SelectArchived(ArchivedAsConfigurationItemDrive);
+
+            if (ArchivedAsConfigurationItemMemoryModule is not null && MyInvocation.BoundParameters.ContainsKey(nameof(ArchivedAsConfigurationItemMemoryModule)))
+                query.SelectArchived(ArchivedAsConfigurationItemMemoryModule);
+
+            if (ArchivedAsConfigurationItemNetworkInterface is not null && MyInvocation.BoundParameters.ContainsKey(nameof(ArchivedAsConfigurationItemNetworkInterface)))
+                query.SelectArchived(ArchivedAsConfigurationItemNetworkInterface);
+
             if (ArchivedAsConfigurationItem is not null && MyInvocation.BoundParameters.ContainsKey(nameof(ArchivedAsConfigurationItem)))
                 query.SelectArchived(ArchivedAsConfigurationItem);
 
@@ -218,6 +255,9 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
 
             if (ArchivedAsProblem is not null && MyInvocation.BoundParameters.ContainsKey(nameof(ArchivedAsProblem)))
                 query.SelectArchived(ArchivedAsProblem);
+
+            if (ArchivedAsProblemTask is not null && MyInvocation.BoundParameters.ContainsKey(nameof(ArchivedAsProblemTask)))
+                query.SelectArchived(ArchivedAsProblemTask);
 
             if (ArchivedAsProject is not null && MyInvocation.BoundParameters.ContainsKey(nameof(ArchivedAsProject)))
                 query.SelectArchived(ArchivedAsProject);

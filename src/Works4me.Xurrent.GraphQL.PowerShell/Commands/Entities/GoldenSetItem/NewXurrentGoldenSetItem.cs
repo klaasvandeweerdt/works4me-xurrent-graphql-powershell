@@ -41,17 +41,23 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         public string? ClientMutationId { get; set; }
 
         /// <summary>
+        /// ID of the support domain this item tests. Leave empty and a run settles the domain from the run-as person's coverage, as a live conversation does. Only a domain that person is covered by, with Sera AI turned on, is accepted.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 4, ValueFromPipelineByPropertyName = true)]
+        public string? SupportDomainAccountId { get; set; }
+
+        /// <summary>
         /// Specifies the <see cref="GoldenSetItemQuery"/> that defines which fields of the <see cref="GoldenSetItemCreatePayload"/> are returned by the mutation.<br/>
         /// If omitted, a default selection is used.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 4, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 5, ValueFromPipelineByPropertyName = true)]
         public GoldenSetItemQuery ResponseQuery { get; set; } = new();
 
         /// <summary>
         /// Specifies the <see cref="XurrentPowerShellClient"/> instance to use for execution.<br/>
         /// If omitted, the first created client instance or active connection will be used.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 5, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 6, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public XurrentPowerShellClient? Client { get; set; }
 
@@ -74,6 +80,9 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
 
             if (MyInvocation.BoundParameters.ContainsKey(nameof(ClientMutationId)))
                 input.ClientMutationId = ClientMutationId;
+
+            if (MyInvocation.BoundParameters.ContainsKey(nameof(SupportDomainAccountId)))
+                input.SupportDomainAccountId = SupportDomainAccountId;
 
             try
             {
