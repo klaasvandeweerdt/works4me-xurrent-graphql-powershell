@@ -137,7 +137,7 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         public string? Name { get; set; }
 
         /// <summary>
-        /// Relations to other configuration items.
+        /// Relations to other configuration items. One mutation can add, remove or change at most 200 relations.
         /// </summary>
         [Parameter(Mandatory = false, Position = 18, ValueFromPipelineByPropertyName = true)]
         public CiRelationInput[]? NewCiRelations { get; set; }

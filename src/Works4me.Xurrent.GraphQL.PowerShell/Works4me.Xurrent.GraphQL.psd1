@@ -1,6 +1,6 @@
 ﻿@{
     RootModule = 'Works4me.Xurrent.GraphQL.psm1'
-    ModuleVersion = '1.1.0'
+    ModuleVersion = '1.1.1'
     GUID = '5c076dd0-2dce-4a5f-9adc-ecabe0a3e53c'
     Author = 'Klaas Vandeweerdt'
     CompanyName = 'Works4me'
@@ -67,8 +67,6 @@
         'Invoke-XurrentCalendarQuery',
         'New-XurrentCalendarQuery',
         'New-XurrentCalendarQueryFilter',
-        'New-XurrentCiNetworkInterfaceCategory',
-        'Set-XurrentCiNetworkInterfaceCategory',
         'New-XurrentClient',
         'Test-XurrentClientTokenQuota',
         'New-XurrentClosureCode',
@@ -83,13 +81,6 @@
         'New-XurrentColorPaletteQueryFilter',
         'New-XurrentConfigurationItem',
         'Set-XurrentConfigurationItem',
-        'New-XurrentConfigurationItemDriveQuery',
-        'New-XurrentConfigurationItemMemoryModuleQuery',
-        'Invoke-XurrentConfigurationItemNetworkInterfaceCategoryQuery',
-        'New-XurrentConfigurationItemNetworkInterfaceCategoryQuery',
-        'New-XurrentConfigurationItemNetworkInterfaceCategoryQueryFilter',
-        'New-XurrentConfigurationItemNetworkInterfaceLinkQuery',
-        'New-XurrentConfigurationItemNetworkInterfaceQuery',
         'Invoke-XurrentConfigurationItemQuery',
         'New-XurrentConfigurationItemQuery',
         'New-XurrentConfigurationItemQueryFilter',

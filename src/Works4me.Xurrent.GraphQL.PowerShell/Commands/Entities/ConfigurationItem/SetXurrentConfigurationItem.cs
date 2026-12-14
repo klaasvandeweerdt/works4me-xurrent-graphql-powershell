@@ -34,7 +34,7 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         public string? AssetID { get; set; }
 
         /// <summary>
-        /// Identifiers of relations other configuration items to remove from the configuration item.
+        /// Identifiers of relations other configuration items to remove from the configuration item. One mutation can add, remove or change at most 200 relations.
         /// </summary>
         [Parameter(Mandatory = false, Position = 3, ValueFromPipelineByPropertyName = true)]
         public string[]? CiRelationsToDelete { get; set; }
@@ -42,7 +42,8 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         /// <summary>
         /// Relations to remove from the configuration item, each addressed by the related.<br/>
         /// configuration item's external identity (configurationItemSource,.configurationItemSourceID) instead of by relation identifier. A key that matches.<br/>
-        /// no current relation is ignored.<br/>
+        /// no current relation is ignored. One mutation can add, remove or change at most.<br/>
+        /// 200 relations.<br/>
         /// </summary>
         [Parameter(Mandatory = false, Position = 4, ValueFromPipelineByPropertyName = true)]
         public CiRelationSourceKeyInput[]? CiRelationsToDeleteBySource { get; set; }
@@ -144,7 +145,7 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         public string? Name { get; set; }
 
         /// <summary>
-        /// Relations to other configuration items.
+        /// Relations to other configuration items. One mutation can add, remove or change at most 200 relations.
         /// </summary>
         [Parameter(Mandatory = false, Position = 19, ValueFromPipelineByPropertyName = true)]
         public CiRelationInput[]? NewCiRelations { get; set; }

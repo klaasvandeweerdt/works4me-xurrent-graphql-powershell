@@ -69,27 +69,6 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         public AccountQuery? Account { get; set; }
 
         /// <summary>
-        /// Includes a nested <see cref="ConfigurationItemDriveQuery"/> in the <see cref="TrashQuery"/>, allowing related Trashed data, cast to <see cref="ConfigurationItemDrive"/>, to be retrieved as part of the query.
-        /// </summary>
-        [Parameter(Mandatory = false, Position = 7, ValueFromPipelineByPropertyName = true)]
-        [ValidateNotNull]
-        public ConfigurationItemDriveQuery? TrashedAsConfigurationItemDrive { get; set; }
-
-        /// <summary>
-        /// Includes a nested <see cref="ConfigurationItemMemoryModuleQuery"/> in the <see cref="TrashQuery"/>, allowing related Trashed data, cast to <see cref="ConfigurationItemMemoryModule"/>, to be retrieved as part of the query.
-        /// </summary>
-        [Parameter(Mandatory = false, Position = 7, ValueFromPipelineByPropertyName = true)]
-        [ValidateNotNull]
-        public ConfigurationItemMemoryModuleQuery? TrashedAsConfigurationItemMemoryModule { get; set; }
-
-        /// <summary>
-        /// Includes a nested <see cref="ConfigurationItemNetworkInterfaceQuery"/> in the <see cref="TrashQuery"/>, allowing related Trashed data, cast to <see cref="ConfigurationItemNetworkInterface"/>, to be retrieved as part of the query.
-        /// </summary>
-        [Parameter(Mandatory = false, Position = 7, ValueFromPipelineByPropertyName = true)]
-        [ValidateNotNull]
-        public ConfigurationItemNetworkInterfaceQuery? TrashedAsConfigurationItemNetworkInterface { get; set; }
-
-        /// <summary>
         /// Includes a nested <see cref="ConfigurationItemQuery"/> in the <see cref="TrashQuery"/>, allowing related Trashed data, cast to <see cref="ConfigurationItem"/>, to be retrieved as part of the query.
         /// </summary>
         [Parameter(Mandatory = false, Position = 7, ValueFromPipelineByPropertyName = true)]
@@ -237,15 +216,6 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
 
             if (Account is not null && MyInvocation.BoundParameters.ContainsKey(nameof(Account)))
                 query.SelectAccount(Account);
-
-            if (TrashedAsConfigurationItemDrive is not null && MyInvocation.BoundParameters.ContainsKey(nameof(TrashedAsConfigurationItemDrive)))
-                query.SelectTrashed(TrashedAsConfigurationItemDrive);
-
-            if (TrashedAsConfigurationItemMemoryModule is not null && MyInvocation.BoundParameters.ContainsKey(nameof(TrashedAsConfigurationItemMemoryModule)))
-                query.SelectTrashed(TrashedAsConfigurationItemMemoryModule);
-
-            if (TrashedAsConfigurationItemNetworkInterface is not null && MyInvocation.BoundParameters.ContainsKey(nameof(TrashedAsConfigurationItemNetworkInterface)))
-                query.SelectTrashed(TrashedAsConfigurationItemNetworkInterface);
 
             if (TrashedAsConfigurationItem is not null && MyInvocation.BoundParameters.ContainsKey(nameof(TrashedAsConfigurationItem)))
                 query.SelectTrashed(TrashedAsConfigurationItem);

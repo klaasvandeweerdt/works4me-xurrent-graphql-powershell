@@ -213,90 +213,96 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         public PersonSendEmailNotifications? SendEmailNotifications { get; set; }
 
         /// <summary>
-        /// Indicates when to show a notification popup to the person.
+        /// Indicates whether to send Microsoft Teams notifications to the person. Only the Task Assigned to Approver notification is sent to Microsoft Teams.
         /// </summary>
         [Parameter(Mandatory = false, Position = 33, ValueFromPipelineByPropertyName = true)]
+        public PersonSendTeamsNotifications? SendTeamsNotifications { get; set; }
+
+        /// <summary>
+        /// Indicates when to show a notification popup to the person.
+        /// </summary>
+        [Parameter(Mandatory = false, Position = 34, ValueFromPipelineByPropertyName = true)]
         public PersonShowNotificationPopup? ShowNotificationPopup { get; set; }
 
         /// <summary>
         /// Where the person is stationed.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 34, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 35, ValueFromPipelineByPropertyName = true)]
         public string? SiteId { get; set; }
 
         /// <summary>
         /// Skill pools this person belongs to.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 35, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 36, ValueFromPipelineByPropertyName = true)]
         public string[]? SkillPoolIds { get; set; }
 
         /// <summary>
         /// An identifier for the client application submitting the resource or the name of an external system.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 36, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 37, ValueFromPipelineByPropertyName = true)]
         public string? Source { get; set; }
 
         /// <summary>
         /// The unique identifier of the resource in an external system.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 37, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 38, ValueFromPipelineByPropertyName = true)]
         public string? SourceID { get; set; }
 
         /// <summary>
         /// A number or code that a service desk analyst can ask the person for when the person contacts the service desk for support.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 38, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 39, ValueFromPipelineByPropertyName = true)]
         public string? SupportID { get; set; }
 
         /// <summary>
         /// Teams this person belongs to.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 39, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 40, ValueFromPipelineByPropertyName = true)]
         public string[]? TeamIds { get; set; }
 
         /// <summary>
         /// Whether the person prefers to see times displayed within the Xurrent service in the 24-hour format or not (in which case the 12-hour format is applied).
         /// </summary>
-        [Parameter(Mandatory = false, Position = 40, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 41, ValueFromPipelineByPropertyName = true)]
         public bool? TimeFormat24h { get; set; }
 
         /// <summary>
         /// The time zone in which the person normally resides.<br/>
         /// The list with possible values is available on the Xurrent developer site.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 41, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 42, ValueFromPipelineByPropertyName = true)]
         public string? TimeZone { get; set; }
 
         /// <summary>
         /// UI extension that is to be applied to the record.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 42, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 43, ValueFromPipelineByPropertyName = true)]
         public string? UiExtensionId { get; set; }
 
         /// <summary>
         /// Whether the person is a very important person.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 43, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 44, ValueFromPipelineByPropertyName = true)]
         public bool? Vip { get; set; }
 
         /// <summary>
         /// Calendar that represents the work hours of the person.
         /// </summary>
-        [Parameter(Mandatory = false, Position = 44, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 45, ValueFromPipelineByPropertyName = true)]
         public string? WorkHoursId { get; set; }
 
         /// <summary>
         /// Specifies the <see cref="PersonQuery"/> that defines which fields of the <see cref="PersonUpdatePayload"/> are returned by the mutation.<br/>
         /// If omitted, a default selection is used.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 45, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 46, ValueFromPipelineByPropertyName = true)]
         public PersonQuery ResponseQuery { get; set; } = new();
 
         /// <summary>
         /// Specifies the <see cref="XurrentPowerShellClient"/> instance to use for execution.<br/>
         /// If omitted, the first created client instance or active connection will be used.<br/>
         /// </summary>
-        [Parameter(Mandatory = false, Position = 46, ValueFromPipelineByPropertyName = true)]
+        [Parameter(Mandatory = false, Position = 47, ValueFromPipelineByPropertyName = true)]
         [ValidateNotNull]
         public XurrentPowerShellClient? Client { get; set; }
 
@@ -406,6 +412,9 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
 
             if (MyInvocation.BoundParameters.ContainsKey(nameof(SendEmailNotifications)))
                 input.SendEmailNotifications = SendEmailNotifications;
+
+            if (MyInvocation.BoundParameters.ContainsKey(nameof(SendTeamsNotifications)))
+                input.SendTeamsNotifications = SendTeamsNotifications;
 
             if (MyInvocation.BoundParameters.ContainsKey(nameof(ShowNotificationPopup)))
                 input.ShowNotificationPopup = ShowNotificationPopup;

@@ -160,13 +160,6 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
         public ColorPaletteQuery? SelectedRecordsAsColorPalette { get; set; }
 
         /// <summary>
-        /// Includes a nested <see cref="ConfigurationItemNetworkInterfaceCategoryQuery"/> in the <see cref="SyncSetQuery"/>, allowing related SelectedRecords data, cast to <see cref="ConfigurationItemNetworkInterfaceCategory"/>, to be retrieved as part of the query.
-        /// </summary>
-        [Parameter(Mandatory = false, Position = 9, ValueFromPipelineByPropertyName = true)]
-        [ValidateNotNull]
-        public ConfigurationItemNetworkInterfaceCategoryQuery? SelectedRecordsAsConfigurationItemNetworkInterfaceCategory { get; set; }
-
-        /// <summary>
         /// Includes a nested <see cref="ConfigurationItemQuery"/> in the <see cref="SyncSetQuery"/>, allowing related SelectedRecords data, cast to <see cref="ConfigurationItem"/>, to be retrieved as part of the query.
         /// </summary>
         [Parameter(Mandatory = false, Position = 9, ValueFromPipelineByPropertyName = true)]
@@ -751,9 +744,6 @@ namespace Works4me.Xurrent.GraphQL.PowerShell.Commands
 
             if (SelectedRecordsAsColorPalette is not null && MyInvocation.BoundParameters.ContainsKey(nameof(SelectedRecordsAsColorPalette)))
                 query.SelectSelectedRecords(SelectedRecordsAsColorPalette);
-
-            if (SelectedRecordsAsConfigurationItemNetworkInterfaceCategory is not null && MyInvocation.BoundParameters.ContainsKey(nameof(SelectedRecordsAsConfigurationItemNetworkInterfaceCategory)))
-                query.SelectSelectedRecords(SelectedRecordsAsConfigurationItemNetworkInterfaceCategory);
 
             if (SelectedRecordsAsConfigurationItem is not null && MyInvocation.BoundParameters.ContainsKey(nameof(SelectedRecordsAsConfigurationItem)))
                 query.SelectSelectedRecords(SelectedRecordsAsConfigurationItem);

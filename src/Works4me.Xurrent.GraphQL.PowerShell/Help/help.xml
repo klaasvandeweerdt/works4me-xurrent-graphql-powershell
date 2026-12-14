@@ -1042,71 +1042,6 @@
 	</command:command>
 	<command:command xmlns:maml="http://schemas.microsoft.com/maml/2004/10" xmlns:command="http://schemas.microsoft.com/maml/dev/command/2004/10" xmlns:dev="http://schemas.microsoft.com/maml/dev/2004/10" xmlns:MSHelp="http://msdn.microsoft.com/mshelp">
 		<command:details>
-			<command:name>Invoke-XurrentConfigurationItemNetworkInterfaceCategoryQuery</command:name>
-			<command:verb>Invoke</command:verb>
-			<command:noun>XurrentConfigurationItemNetworkInterfaceCategoryQuery</command:noun>
-			<command:description>
-				<maml:para>Executes a ConfigurationItemNetworkInterfaceCategoryQuery against the Xurrent GraphQL API.</maml:para>
-			</command:description>
-			<maml:copyright>
-				<maml:para>Copyright (c) 2026 Klaas Vandeweerdt</maml:para>
-			</maml:copyright>
-		</command:details>
-		<command:description>
-			<maml:para>Executes a composed ConfigurationItemNetworkInterfaceCategoryQuery and writes the resulting ConfigurationItemNetworkInterfaceCategory objects to the pipeline.</maml:para>
-		</command:description>
-		<command:syntax>
-			<command:syntaxItem>
-				<maml:name>Invoke-XurrentConfigurationItemNetworkInterfaceCategoryQuery</maml:name>
-				<command:parameter required="true" position="0">
-					<maml:name>Query</maml:name>
-					<command:parameterValue required="true">Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceCategoryQuery</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="1">
-					<maml:name>Client</maml:name>
-					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.PowerShell.Client.XurrentPowerShellClient</command:parameterValue>
-				</command:parameter>
-			</command:syntaxItem>
-		</command:syntax>
-		<command:parameters>
-			<command:parameter required="true" position="0">
-				<maml:name>Query</maml:name>
-				<maml:description>
-					<maml:para>Specifies the ConfigurationItemNetworkInterfaceCategoryQuery to execute. This parameter determines which ConfigurationItemNetworkInterfaceCategory data is retrieved.</maml:para>
-				</maml:description>
-				<command:parameterValue required="true">Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceCategoryQuery</command:parameterValue>
-				<dev:type><maml:name>Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceCategoryQuery</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="1">
-				<maml:name>Client</maml:name>
-				<maml:description>
-					<maml:para>Specifies the XurrentPowerShellClient instance to use for execution. If omitted, the last created client instance will be used.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.PowerShell.Client.XurrentPowerShellClient</command:parameterValue>
-				<dev:type><maml:name>Works4me.Xurrent.GraphQL.PowerShell.Client.XurrentPowerShellClient</maml:name></dev:type>
-			</command:parameter>
-		</command:parameters>
-		<command:inputTypes>
-			<command:inputType>
-				<dev:type>
-					<maml:name>Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceCategoryQuery</maml:name>
-				</dev:type>
-				<maml:description>
-					<maml:para>Accepts a ConfigurationItemNetworkInterfaceCategoryQuery object from the pipeline (by value) or by property name (property "Query").</maml:para>
-				</maml:description>
-			</command:inputType>
-		</command:inputTypes>
-		<command:outputTypes>
-			<command:outputType>
-				<dev:type><maml:name>Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceCategory</maml:name></dev:type>
-				<maml:description>
-					<maml:para>The resulting ConfigurationItemNetworkInterfaceCategory objects.</maml:para>
-				</maml:description>
-			</command:outputType>
-		</command:outputTypes>
-	</command:command>
-	<command:command xmlns:maml="http://schemas.microsoft.com/maml/2004/10" xmlns:command="http://schemas.microsoft.com/maml/dev/command/2004/10" xmlns:dev="http://schemas.microsoft.com/maml/dev/2004/10" xmlns:MSHelp="http://msdn.microsoft.com/mshelp">
-		<command:details>
 			<command:name>Invoke-XurrentConfigurationItemQuery</command:name>
 			<command:verb>Invoke</command:verb>
 			<command:noun>XurrentConfigurationItemQuery</command:noun>
@@ -8956,18 +8891,6 @@
 					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.AccountQuery</command:parameterValue>
 				</command:parameter>
 				<command:parameter required="false" position="7">
-					<maml:name>ArchivedAsConfigurationItemDrive</maml:name>
-					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemDriveQuery</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="7">
-					<maml:name>ArchivedAsConfigurationItemMemoryModule</maml:name>
-					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemMemoryModuleQuery</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="7">
-					<maml:name>ArchivedAsConfigurationItemNetworkInterface</maml:name>
-					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceQuery</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="7">
 					<maml:name>ArchivedAsConfigurationItem</maml:name>
 					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemQuery</command:parameterValue>
 				</command:parameter>
@@ -9088,30 +9011,6 @@
 				</maml:description>
 				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.AccountQuery</command:parameterValue>
 				<dev:type><maml:name>Works4me.Xurrent.GraphQL.AccountQuery</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="7">
-				<maml:name>ArchivedAsConfigurationItemDrive</maml:name>
-				<maml:description>
-					<maml:para>Includes a nested ConfigurationItemDriveQuery in the ArchiveQuery, allowing related Archived data, cast to ConfigurationItemDrive, to be retrieved as part of the query.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemDriveQuery</command:parameterValue>
-				<dev:type><maml:name>Works4me.Xurrent.GraphQL.ConfigurationItemDriveQuery</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="7">
-				<maml:name>ArchivedAsConfigurationItemMemoryModule</maml:name>
-				<maml:description>
-					<maml:para>Includes a nested ConfigurationItemMemoryModuleQuery in the ArchiveQuery, allowing related Archived data, cast to ConfigurationItemMemoryModule, to be retrieved as part of the query.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemMemoryModuleQuery</command:parameterValue>
-				<dev:type><maml:name>Works4me.Xurrent.GraphQL.ConfigurationItemMemoryModuleQuery</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="7">
-				<maml:name>ArchivedAsConfigurationItemNetworkInterface</maml:name>
-				<maml:description>
-					<maml:para>Includes a nested ConfigurationItemNetworkInterfaceQuery in the ArchiveQuery, allowing related Archived data, cast to ConfigurationItemNetworkInterface, to be retrieved as part of the query.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceQuery</command:parameterValue>
-				<dev:type><maml:name>Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceQuery</maml:name></dev:type>
 			</command:parameter>
 			<command:parameter required="false" position="7">
 				<maml:name>ArchivedAsConfigurationItem</maml:name>
@@ -11866,133 +11765,6 @@
 		</command:outputTypes>
 	</command:command>
 	<command:command xmlns:maml="http://schemas.microsoft.com/maml/2004/10" xmlns:command="http://schemas.microsoft.com/maml/dev/command/2004/10" xmlns:dev="http://schemas.microsoft.com/maml/dev/2004/10" xmlns:MSHelp="http://msdn.microsoft.com/mshelp">
-		<command:details>
-			<command:name>New-XurrentCiNetworkInterfaceCategory</command:name>
-			<command:verb>New</command:verb>
-			<command:noun>XurrentCiNetworkInterfaceCategory</command:noun>
-			<command:description>
-				<maml:para>Creates a new CiNetworkInterfaceCategory via the Xurrent GraphQL API.</maml:para>
-			</command:description>
-			<maml:copyright>
-				<maml:para>Copyright (c) 2026 Klaas Vandeweerdt</maml:para>
-			</maml:copyright>
-		</command:details>
-		<command:description>
-			<maml:para>Creates a new CiNetworkInterfaceCategory and writes the resulting CiNetworkInterfaceCategoryCreatePayload object to the pipeline.</maml:para>
-		</command:description>
-		<command:syntax>
-			<command:syntaxItem>
-				<maml:name>New-XurrentCiNetworkInterfaceCategory</maml:name>
-				<command:parameter required="true" position="0">
-					<maml:name>Name</maml:name>
-					<command:parameterValue required="true">System.String</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="true" position="1">
-					<maml:name>Reference</maml:name>
-					<command:parameterValue required="true">System.String</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="2">
-					<maml:name>ClientMutationId</maml:name>
-					<command:parameterValue required="false">System.String</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="3">
-					<maml:name>Disabled</maml:name>
-					<command:parameterValue required="false">System.Boolean</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="4">
-					<maml:name>Source</maml:name>
-					<command:parameterValue required="false">System.String</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="5">
-					<maml:name>SourceID</maml:name>
-					<command:parameterValue required="false">System.String</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="6">
-					<maml:name>ConfigurationItemNetworkInterfaceCategoryQuery</maml:name>
-					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceCategoryQuery</command:parameterValue>
-				</command:parameter>
-			</command:syntaxItem>
-		</command:syntax>
-		<command:parameters>
-			<command:parameter required="true" position="0">
-				<maml:name>Name</maml:name>
-				<maml:description>
-					<maml:para>Human-readable display name of the category.</maml:para>
-				</maml:description>
-				<command:parameterValue required="true">System.String</command:parameterValue>
-				<dev:type><maml:name>System.String</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="true" position="1">
-				<maml:name>Reference</maml:name>
-				<maml:description>
-					<maml:para>Stable identifier for the category, typically the IANA ifType reference (e.g. ethernet_csmacd). Immutable after creation.</maml:para>
-				</maml:description>
-				<command:parameterValue required="true">System.String</command:parameterValue>
-				<dev:type><maml:name>System.String</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="2">
-				<maml:name>ClientMutationId</maml:name>
-				<maml:description>
-					<maml:para>A unique identifier for the client performing the mutation.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">System.String</command:parameterValue>
-				<dev:type><maml:name>System.String</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="3">
-				<maml:name>Disabled</maml:name>
-				<maml:description>
-					<maml:para>Whether the category may not be used to classify new network interfaces.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">System.Boolean</command:parameterValue>
-				<dev:type><maml:name>System.Boolean</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="4">
-				<maml:name>Source</maml:name>
-				<maml:description>
-					<maml:para>An identifier for the client application submitting the resource or the name of an external system.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">System.String</command:parameterValue>
-				<dev:type><maml:name>System.String</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="5">
-				<maml:name>SourceID</maml:name>
-				<maml:description>
-					<maml:para>The unique identifier of the resource in an external system.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">System.String</command:parameterValue>
-				<dev:type><maml:name>System.String</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="6">
-				<maml:name>ConfigurationItemNetworkInterfaceCategoryQuery</maml:name>
-				<maml:description>
-					<maml:para>Specifies the ConfigurationItemNetworkInterfaceCategoryQuery used to shape the CiNetworkInterfaceCategory field inside the CiNetworkInterfaceCategoryCreatePayload. If omitted, a default selection is used.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceCategoryQuery</command:parameterValue>
-				<dev:type><maml:name>Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceCategoryQuery</maml:name></dev:type>
-			</command:parameter>
-		</command:parameters>
-		<command:inputTypes>
-			<command:inputType>
-				<dev:type>
-					<maml:name>None</maml:name>
-				</dev:type>
-				<maml:description>
-					<maml:para>This cmdlet does not accept input from the pipeline.</maml:para>
-				</maml:description>
-			</command:inputType>
-		</command:inputTypes>
-		<command:outputTypes>
-			<command:outputType>
-				<dev:type>
-					<maml:name>Works4me.Xurrent.GraphQL.CiNetworkInterfaceCategoryCreatePayload</maml:name>
-				</dev:type>
-				<maml:description>
-					<maml:para>The newly created CiNetworkInterfaceCategoryCreatePayload object.</maml:para>
-				</maml:description>
-			</command:outputType>
-		</command:outputTypes>
-	</command:command>
-	<command:command xmlns:maml="http://schemas.microsoft.com/maml/2004/10" xmlns:command="http://schemas.microsoft.com/maml/dev/command/2004/10" xmlns:dev="http://schemas.microsoft.com/maml/dev/2004/10" xmlns:MSHelp="http://msdn.microsoft.com/mshelp">
 	  <command:details>
 		<command:name>New-XurrentClient</command:name>
 		<command:verb>New</command:verb>
@@ -13534,7 +13306,7 @@
 			<command:parameter required="false" position="18">
 				<maml:name>NewCiRelations</maml:name>
 				<maml:description>
-					<maml:para>Relations to other configuration items.</maml:para>
+					<maml:para>Relations to other configuration items. One mutation can add, remove or change at most 200 relations.</maml:para>
 				</maml:description>
 				<command:parameterValue required="false" variableLength="true">Works4me.Xurrent.GraphQL.Mutations.CiRelationInput[]</command:parameterValue>
 				<dev:type><maml:name>Works4me.Xurrent.GraphQL.Mutations.CiRelationInput[]</maml:name></dev:type>
@@ -13795,675 +13567,6 @@
 	</command:command>
 	<command:command xmlns:maml="http://schemas.microsoft.com/maml/2004/10" xmlns:command="http://schemas.microsoft.com/maml/dev/command/2004/10" xmlns:dev="http://schemas.microsoft.com/maml/dev/2004/10" xmlns:MSHelp="http://msdn.microsoft.com/mshelp">
 		<command:details>
-			<command:name>New-XurrentConfigurationItemDriveQuery</command:name>
-			<command:verb>New</command:verb>
-			<command:noun>XurrentConfigurationItemDriveQuery</command:noun>
-			<command:description>
-				<maml:para>A Xurrent ConfigurationItemDrive query.</maml:para>
-			</command:description>
-			<maml:copyright>
-				<maml:para>Copyright (c) 2026 Klaas Vandeweerdt</maml:para>
-			</maml:copyright>
-		</command:details>
-		<command:description>
-			<maml:para>Creates a new Xurrent ConfigurationItemDrive query using the provided parameters. The query can be used to define related objects to include when querying ConfigurationItemDrive.</maml:para>
-		</command:description>
-		<command:syntax>
-			<command:syntaxItem>
-				<maml:name>New-XurrentConfigurationItemDriveQuery</maml:name>
-				<command:parameter required="true" position="0">
-					<maml:name>Properties</maml:name>
-					<command:parameterValue required="true" variableLength="true">Works4me.Xurrent.GraphQL.ConfigurationItemDriveField[]</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="1">
-					<maml:name>ItemsPerRequest</maml:name>
-					<command:parameterValue required="false">System.Int32</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="2">
-					<maml:name>Ci</maml:name>
-					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemQuery</command:parameterValue>
-				</command:parameter>
-			</command:syntaxItem>
-		</command:syntax>
-		<command:parameters>
-			<command:parameter required="true" position="0">
-				<maml:name>Properties</maml:name>
-				<maml:description>
-					<maml:para>Specifies the ConfigurationItemDrive fields to include in the query results.</maml:para>
-				</maml:description>
-				<command:parameterValue required="true" variableLength="true">Works4me.Xurrent.GraphQL.ConfigurationItemDriveField[]</command:parameterValue>
-				<dev:type><maml:name>Works4me.Xurrent.GraphQL.ConfigurationItemDriveField[]</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="1">
-				<maml:name>ItemsPerRequest</maml:name>
-				<maml:description>
-					<maml:para>Sets the maximum number of ConfigurationItemDrive items returned per request in the ConfigurationItemDriveQuery.</maml:para>
-					<maml:para>Valid range: 1–100; values outside this range are rejected.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">System.Int32</command:parameterValue>
-				<dev:type><maml:name>System.Int32</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="2">
-				<maml:name>Ci</maml:name>
-				<maml:description>
-					<maml:para>Includes a nested ConfigurationItemQuery in the ConfigurationItemDriveQuery, allowing related ConfigurationItem data to be retrieved as part of the query.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemQuery</command:parameterValue>
-				<dev:type><maml:name>Works4me.Xurrent.GraphQL.ConfigurationItemQuery</maml:name></dev:type>
-			</command:parameter>
-		</command:parameters>
-		<command:inputTypes>
-			<command:inputType>
-				<dev:type>
-					<maml:name>None</maml:name>
-				</dev:type>
-				<maml:description>
-					<maml:para>This cmdlet does not accept input from the pipeline.</maml:para>
-				</maml:description>
-			</command:inputType>
-		</command:inputTypes>
-		<command:outputTypes>
-			<command:outputType>
-				<dev:type>
-					<maml:name>Works4me.Xurrent.GraphQL.ConfigurationItemDriveQuery</maml:name>
-				</dev:type>
-				<maml:description>
-					<maml:para>A ConfigurationItemDrive query object.</maml:para>
-				</maml:description>
-			</command:outputType>
-		</command:outputTypes>
-	</command:command>
-	<command:command xmlns:maml="http://schemas.microsoft.com/maml/2004/10" xmlns:command="http://schemas.microsoft.com/maml/dev/command/2004/10" xmlns:dev="http://schemas.microsoft.com/maml/dev/2004/10" xmlns:MSHelp="http://msdn.microsoft.com/mshelp">
-		<command:details>
-			<command:name>New-XurrentConfigurationItemMemoryModuleQuery</command:name>
-			<command:verb>New</command:verb>
-			<command:noun>XurrentConfigurationItemMemoryModuleQuery</command:noun>
-			<command:description>
-				<maml:para>A Xurrent ConfigurationItemMemoryModule query.</maml:para>
-			</command:description>
-			<maml:copyright>
-				<maml:para>Copyright (c) 2026 Klaas Vandeweerdt</maml:para>
-			</maml:copyright>
-		</command:details>
-		<command:description>
-			<maml:para>Creates a new Xurrent ConfigurationItemMemoryModule query using the provided parameters. The query can be used to define related objects to include when querying ConfigurationItemMemoryModule.</maml:para>
-		</command:description>
-		<command:syntax>
-			<command:syntaxItem>
-				<maml:name>New-XurrentConfigurationItemMemoryModuleQuery</maml:name>
-				<command:parameter required="true" position="0">
-					<maml:name>Properties</maml:name>
-					<command:parameterValue required="true" variableLength="true">Works4me.Xurrent.GraphQL.ConfigurationItemMemoryModuleField[]</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="1">
-					<maml:name>ItemsPerRequest</maml:name>
-					<command:parameterValue required="false">System.Int32</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="2">
-					<maml:name>Ci</maml:name>
-					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemQuery</command:parameterValue>
-				</command:parameter>
-			</command:syntaxItem>
-		</command:syntax>
-		<command:parameters>
-			<command:parameter required="true" position="0">
-				<maml:name>Properties</maml:name>
-				<maml:description>
-					<maml:para>Specifies the ConfigurationItemMemoryModule fields to include in the query results.</maml:para>
-				</maml:description>
-				<command:parameterValue required="true" variableLength="true">Works4me.Xurrent.GraphQL.ConfigurationItemMemoryModuleField[]</command:parameterValue>
-				<dev:type><maml:name>Works4me.Xurrent.GraphQL.ConfigurationItemMemoryModuleField[]</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="1">
-				<maml:name>ItemsPerRequest</maml:name>
-				<maml:description>
-					<maml:para>Sets the maximum number of ConfigurationItemMemoryModule items returned per request in the ConfigurationItemMemoryModuleQuery.</maml:para>
-					<maml:para>Valid range: 1–100; values outside this range are rejected.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">System.Int32</command:parameterValue>
-				<dev:type><maml:name>System.Int32</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="2">
-				<maml:name>Ci</maml:name>
-				<maml:description>
-					<maml:para>Includes a nested ConfigurationItemQuery in the ConfigurationItemMemoryModuleQuery, allowing related ConfigurationItem data to be retrieved as part of the query.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemQuery</command:parameterValue>
-				<dev:type><maml:name>Works4me.Xurrent.GraphQL.ConfigurationItemQuery</maml:name></dev:type>
-			</command:parameter>
-		</command:parameters>
-		<command:inputTypes>
-			<command:inputType>
-				<dev:type>
-					<maml:name>None</maml:name>
-				</dev:type>
-				<maml:description>
-					<maml:para>This cmdlet does not accept input from the pipeline.</maml:para>
-				</maml:description>
-			</command:inputType>
-		</command:inputTypes>
-		<command:outputTypes>
-			<command:outputType>
-				<dev:type>
-					<maml:name>Works4me.Xurrent.GraphQL.ConfigurationItemMemoryModuleQuery</maml:name>
-				</dev:type>
-				<maml:description>
-					<maml:para>A ConfigurationItemMemoryModule query object.</maml:para>
-				</maml:description>
-			</command:outputType>
-		</command:outputTypes>
-	</command:command>
-	<command:command xmlns:maml="http://schemas.microsoft.com/maml/2004/10" xmlns:command="http://schemas.microsoft.com/maml/dev/command/2004/10" xmlns:dev="http://schemas.microsoft.com/maml/dev/2004/10" xmlns:MSHelp="http://msdn.microsoft.com/mshelp">
-		<command:details>
-			<command:name>New-XurrentConfigurationItemNetworkInterfaceCategoryQuery</command:name>
-			<command:verb>New</command:verb>
-			<command:noun>XurrentConfigurationItemNetworkInterfaceCategoryQuery</command:noun>
-			<command:description>
-				<maml:para>A Xurrent ConfigurationItemNetworkInterfaceCategory query.</maml:para>
-			</command:description>
-			<maml:copyright>
-				<maml:para>Copyright (c) 2026 Klaas Vandeweerdt</maml:para>
-			</maml:copyright>
-		</command:details>
-		<command:description>
-			<maml:para>Creates a new Xurrent ConfigurationItemNetworkInterfaceCategory query using the provided parameters. The query can be used to define the fields, filters, sorting, and related objects to include when querying ConfigurationItemNetworkInterfaceCategory.</maml:para>
-		</command:description>
-		<command:syntax>
-			<command:syntaxItem>
-				<maml:name>New-XurrentConfigurationItemNetworkInterfaceCategoryQuery</maml:name>
-				<command:parameter required="true" position="0">
-					<maml:name>Properties</maml:name>
-					<command:parameterValue required="true" variableLength="true">Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceCategoryField[]</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="1">
-					<maml:name>WithId</maml:name>
-					<command:parameterValue required="false">System.String</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="2">
-					<maml:name>View</maml:name>
-					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.DefaultView</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="3">
-					<maml:name>OrderBy</maml:name>
-					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.DefaultOrderField</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="4">
-					<maml:name>OrderBy</maml:name>
-					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.SortOrder</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="5">
-					<maml:name>ItemsPerRequest</maml:name>
-					<command:parameterValue required="false">System.Int32</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="6">
-					<maml:name>Account</maml:name>
-					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.AccountQuery</command:parameterValue>
-				</command:parameter>
-			</command:syntaxItem>
-		</command:syntax>
-		<command:parameters>
-			<command:parameter required="true" position="0">
-				<maml:name>Properties</maml:name>
-				<maml:description>
-					<maml:para>Specifies the ConfigurationItemNetworkInterfaceCategory fields to include in the query results.</maml:para>
-				</maml:description>
-				<command:parameterValue required="true" variableLength="true">Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceCategoryField[]</command:parameterValue>
-				<dev:type><maml:name>Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceCategoryField[]</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="1">
-				<maml:name>WithId</maml:name>
-				<maml:description>
-					<maml:para>Filters the query to return only the ConfigurationItemNetworkInterfaceCategory with the specified identifier.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">System.String</command:parameterValue>
-				<dev:type><maml:name>System.String</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="2">
-				<maml:name>View</maml:name>
-				<maml:description>
-					<maml:para>Selects a predefined ConfigurationItemNetworkInterfaceCategory view for the ConfigurationItemNetworkInterfaceCategoryQuery.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.DefaultView</command:parameterValue>
-				<dev:type><maml:name>Works4me.Xurrent.GraphQL.DefaultView</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="3">
-				<maml:name>OrderBy</maml:name>
-				<maml:description>
-					<maml:para>Specifies the field used to order ConfigurationItemNetworkInterfaceCategory results in the ConfigurationItemNetworkInterfaceCategoryQuery.</maml:para>
-					<maml:para>Combine with SortOrder to control the sort direction.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.DefaultOrderField</command:parameterValue>
-				<dev:type><maml:name>Works4me.Xurrent.GraphQL.DefaultOrderField</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="4">
-				<maml:name>OrderBy</maml:name>
-				<maml:description>
-					<maml:para>Specifies the sort direction when ordering ConfigurationItemNetworkInterfaceCategory results.</maml:para>
-					<maml:para>If omitted, the ConfigurationItemNetworkInterfaceCategoryQuery defaults to ascending order.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.SortOrder</command:parameterValue>
-				<dev:type><maml:name>Works4me.Xurrent.GraphQL.SortOrder</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="5">
-				<maml:name>ItemsPerRequest</maml:name>
-				<maml:description>
-					<maml:para>Sets the maximum number of ConfigurationItemNetworkInterfaceCategory items returned per request in the ConfigurationItemNetworkInterfaceCategoryQuery.</maml:para>
-					<maml:para>Valid range: 1–100; values outside this range are rejected.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">System.Int32</command:parameterValue>
-				<dev:type><maml:name>System.Int32</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="6">
-				<maml:name>Account</maml:name>
-				<maml:description>
-					<maml:para>Includes a nested AccountQuery in the ConfigurationItemNetworkInterfaceCategoryQuery, allowing related Account data to be retrieved as part of the query.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.AccountQuery</command:parameterValue>
-				<dev:type><maml:name>Works4me.Xurrent.GraphQL.AccountQuery</maml:name></dev:type>
-			</command:parameter>
-		</command:parameters>
-		<command:inputTypes>
-			<command:inputType>
-				<dev:type>
-					<maml:name>None</maml:name>
-				</dev:type>
-				<maml:description>
-					<maml:para>This cmdlet does not accept input from the pipeline.</maml:para>
-				</maml:description>
-			</command:inputType>
-		</command:inputTypes>
-		<command:outputTypes>
-			<command:outputType>
-				<dev:type>
-					<maml:name>Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceCategoryQuery</maml:name>
-				</dev:type>
-				<maml:description>
-					<maml:para>A ConfigurationItemNetworkInterfaceCategory query object.</maml:para>
-				</maml:description>
-			</command:outputType>
-		</command:outputTypes>
-	</command:command>
-	<command:command xmlns:maml="http://schemas.microsoft.com/maml/2004/10" xmlns:command="http://schemas.microsoft.com/maml/dev/command/2004/10" xmlns:dev="http://schemas.microsoft.com/maml/dev/2004/10" xmlns:MSHelp="http://msdn.microsoft.com/mshelp">
-		<command:details>
-			<command:name>New-XurrentConfigurationItemNetworkInterfaceCategoryQueryFilter</command:name>
-			<command:verb>New</command:verb>
-			<command:noun>XurrentConfigurationItemNetworkInterfaceCategoryQueryFilter</command:noun>
-			<command:description>
-				<maml:para>A Xurrent ConfigurationItemNetworkInterfaceCategory query filter.</maml:para>
-			</command:description>
-			<maml:copyright>
-				<maml:para>Copyright (c) 2026 Klaas Vandeweerdt</maml:para>
-			</maml:copyright>
-		</command:details>
-		<command:description>
-			<maml:para>Creates a new filter object for building Xurrent ConfigurationItemNetworkInterfaceCategory queries using the provided parameters. These filters can be used with the New-ConfigurationItemNetworkInterfaceCategoryQuery cmdlet's Filters parameter.</maml:para>
-		</command:description>
-		<command:syntax>
-			<command:syntaxItem>
-				<maml:name>New-XurrentConfigurationItemNetworkInterfaceCategoryQueryFilter</maml:name>
-				<command:parameter required="true" position="0">
-					<maml:name>Property</maml:name>
-					<command:parameterValue required="true">ConfigurationItemNetworkInterfaceCategoryFilterField</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="true" position="1">
-					<maml:name>Operator</maml:name>
-					<command:parameterValue required="true">FilterOperator</command:parameterValue>
-				</command:parameter>
-			</command:syntaxItem>
-			<command:syntaxItem>
-				<maml:name>New-XurrentConfigurationItemNetworkInterfaceCategoryQueryFilter</maml:name>
-				<command:parameter required="true" position="0">
-					<maml:name>Property</maml:name>
-					<command:parameterValue required="true">ConfigurationItemNetworkInterfaceCategoryFilterField</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="true" position="1">
-					<maml:name>Operator</maml:name>
-					<command:parameterValue required="true">FilterOperator</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="2">
-					<maml:name>TextValues</maml:name>
-					<command:parameterValue required="false" variableLength="true">System.String[]</command:parameterValue>
-				</command:parameter>
-			</command:syntaxItem>
-			<command:syntaxItem>
-				<maml:name>New-XurrentConfigurationItemNetworkInterfaceCategoryQueryFilter</maml:name>
-				<command:parameter required="true" position="0">
-					<maml:name>Property</maml:name>
-					<command:parameterValue required="true">ConfigurationItemNetworkInterfaceCategoryFilterField</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="true" position="1">
-					<maml:name>Operator</maml:name>
-					<command:parameterValue required="true">FilterOperator</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="2">
-					<maml:name>DateTimeValues</maml:name>
-					<command:parameterValue required="false" variableLength="true">System.DateTime[]</command:parameterValue>
-				</command:parameter>
-			</command:syntaxItem>
-			<command:syntaxItem>
-				<maml:name>New-XurrentConfigurationItemNetworkInterfaceCategoryQueryFilter</maml:name>
-				<command:parameter required="true" position="0">
-					<maml:name>Property</maml:name>
-					<command:parameterValue required="true">ConfigurationItemNetworkInterfaceCategoryFilterField</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="true" position="1">
-					<maml:name>Operator</maml:name>
-					<command:parameterValue required="true">FilterOperator</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="2">
-					<maml:name>BooleanValue</maml:name>
-					<command:parameterValue required="false">System.Boolean</command:parameterValue>
-				</command:parameter>
-			</command:syntaxItem>
-			<command:syntaxItem>
-				<maml:name>New-XurrentConfigurationItemNetworkInterfaceCategoryQueryFilter</maml:name>
-				<command:parameter required="true" position="0">
-					<maml:name>Property</maml:name>
-					<command:parameterValue required="true">ConfigurationItemNetworkInterfaceCategoryFilterField</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="true" position="1">
-					<maml:name>Operator</maml:name>
-					<command:parameterValue required="true">FilterOperator</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="2">
-					<maml:name>IntegerValues</maml:name>
-					<command:parameterValue required="false" variableLength="true">System.Int32[]</command:parameterValue>
-				</command:parameter>
-			</command:syntaxItem>
-		</command:syntax>
-		<command:parameters>
-			<command:parameter required="true" position="0">
-				<maml:name>Property</maml:name>
-				<maml:description>
-					<maml:para>The field to filter on. Must be a valid ConfigurationItemNetworkInterfaceCategoryFilterField member.</maml:para>
-				</maml:description>
-				<command:parameterValue required="true">ConfigurationItemNetworkInterfaceCategoryFilterField</command:parameterValue>
-				<dev:type><maml:name>Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceCategoryFilterField</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="true" position="1">
-				<maml:name>Operator</maml:name>
-				<maml:description>
-					<maml:para>The comparison operator to apply to Property.</maml:para>
-				</maml:description>
-				<command:parameterValue required="true">FilterOperator</command:parameterValue>
-				<dev:type><maml:name>Works4me.Xurrent.GraphQL.FilterOperator</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="2">
-				<maml:name>BooleanValue</maml:name>
-				<maml:description>
-					<maml:para>Boolean value for boolean operators.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">System.Boolean</command:parameterValue>
-				<dev:type><maml:name>System.Boolean</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="2">
-				<maml:name>DateTimeValues</maml:name>
-				<maml:description>
-					<maml:para>One or more date/time values for date/time operators.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false" variableLength="true">System.DateTime[]</command:parameterValue>
-				<dev:type><maml:name>System.DateTime[]</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="2">
-				<maml:name>IntegerValues</maml:name>
-				<maml:description>
-					<maml:para>One or more integer values for integer operators.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false" variableLength="true">System.Int32[]</command:parameterValue>
-				<dev:type><maml:name>System.Int32[]</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="2">
-				<maml:name>TextValues</maml:name>
-				<maml:description>
-					<maml:para>One or more text values for string operators.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false" variableLength="true">System.String[]</command:parameterValue>
-				<dev:type><maml:name>System.String[]</maml:name></dev:type>
-			</command:parameter>
-		</command:parameters>
-		<command:inputTypes>
-			<command:inputType>
-				<dev:type>
-					<maml:name>None</maml:name>
-				</dev:type>
-				<maml:description>
-					<maml:para>This cmdlet does not accept input from the pipeline.</maml:para>
-				</maml:description>
-			</command:inputType>
-		</command:inputTypes>
-		<command:outputTypes>
-			<command:outputType>
-				<dev:type>
-					<maml:name>Works4me.Xurrent.GraphQL.PowerShell.Filters.QueryFilter&lt;Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceCategoryFilterField&gt;</maml:name>
-				</dev:type>
-				<maml:description>
-					<maml:para>A query filter targeting ConfigurationItemNetworkInterfaceCategory filter fields.</maml:para>
-				</maml:description>
-			</command:outputType>
-		</command:outputTypes>
-	</command:command>
-	<command:command xmlns:maml="http://schemas.microsoft.com/maml/2004/10" xmlns:command="http://schemas.microsoft.com/maml/dev/command/2004/10" xmlns:dev="http://schemas.microsoft.com/maml/dev/2004/10" xmlns:MSHelp="http://msdn.microsoft.com/mshelp">
-		<command:details>
-			<command:name>New-XurrentConfigurationItemNetworkInterfaceLinkQuery</command:name>
-			<command:verb>New</command:verb>
-			<command:noun>XurrentConfigurationItemNetworkInterfaceLinkQuery</command:noun>
-			<command:description>
-				<maml:para>A Xurrent ConfigurationItemNetworkInterfaceLink query.</maml:para>
-			</command:description>
-			<maml:copyright>
-				<maml:para>Copyright (c) 2026 Klaas Vandeweerdt</maml:para>
-			</maml:copyright>
-		</command:details>
-		<command:description>
-			<maml:para>Creates a new Xurrent ConfigurationItemNetworkInterfaceLink query using the provided parameters. The query can be used to define related objects to include when querying ConfigurationItemNetworkInterfaceLink.</maml:para>
-		</command:description>
-		<command:syntax>
-			<command:syntaxItem>
-				<maml:name>New-XurrentConfigurationItemNetworkInterfaceLinkQuery</maml:name>
-				<command:parameter required="true" position="0">
-					<maml:name>Properties</maml:name>
-					<command:parameterValue required="true" variableLength="true">Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceLinkField[]</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="1">
-					<maml:name>ItemsPerRequest</maml:name>
-					<command:parameterValue required="false">System.Int32</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="2">
-					<maml:name>Ci</maml:name>
-					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemQuery</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="3">
-					<maml:name>LocalInterface</maml:name>
-					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceQuery</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="4">
-					<maml:name>RemoteInterface</maml:name>
-					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceQuery</command:parameterValue>
-				</command:parameter>
-			</command:syntaxItem>
-		</command:syntax>
-		<command:parameters>
-			<command:parameter required="true" position="0">
-				<maml:name>Properties</maml:name>
-				<maml:description>
-					<maml:para>Specifies the ConfigurationItemNetworkInterfaceLink fields to include in the query results.</maml:para>
-				</maml:description>
-				<command:parameterValue required="true" variableLength="true">Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceLinkField[]</command:parameterValue>
-				<dev:type><maml:name>Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceLinkField[]</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="1">
-				<maml:name>ItemsPerRequest</maml:name>
-				<maml:description>
-					<maml:para>Sets the maximum number of ConfigurationItemNetworkInterfaceLink items returned per request in the ConfigurationItemNetworkInterfaceLinkQuery.</maml:para>
-					<maml:para>Valid range: 1–100; values outside this range are rejected.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">System.Int32</command:parameterValue>
-				<dev:type><maml:name>System.Int32</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="2">
-				<maml:name>Ci</maml:name>
-				<maml:description>
-					<maml:para>Includes a nested ConfigurationItemQuery in the ConfigurationItemNetworkInterfaceLinkQuery, allowing related ConfigurationItem data to be retrieved as part of the query.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemQuery</command:parameterValue>
-				<dev:type><maml:name>Works4me.Xurrent.GraphQL.ConfigurationItemQuery</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="3">
-				<maml:name>LocalInterface</maml:name>
-				<maml:description>
-					<maml:para>Includes a nested ConfigurationItemNetworkInterfaceQuery in the ConfigurationItemNetworkInterfaceLinkQuery, allowing related ConfigurationItemNetworkInterface data to be retrieved as part of the query.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceQuery</command:parameterValue>
-				<dev:type><maml:name>Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceQuery</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="4">
-				<maml:name>RemoteInterface</maml:name>
-				<maml:description>
-					<maml:para>Includes a nested ConfigurationItemNetworkInterfaceQuery in the ConfigurationItemNetworkInterfaceLinkQuery, allowing related ConfigurationItemNetworkInterface data to be retrieved as part of the query.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceQuery</command:parameterValue>
-				<dev:type><maml:name>Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceQuery</maml:name></dev:type>
-			</command:parameter>
-		</command:parameters>
-		<command:inputTypes>
-			<command:inputType>
-				<dev:type>
-					<maml:name>None</maml:name>
-				</dev:type>
-				<maml:description>
-					<maml:para>This cmdlet does not accept input from the pipeline.</maml:para>
-				</maml:description>
-			</command:inputType>
-		</command:inputTypes>
-		<command:outputTypes>
-			<command:outputType>
-				<dev:type>
-					<maml:name>Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceLinkQuery</maml:name>
-				</dev:type>
-				<maml:description>
-					<maml:para>A ConfigurationItemNetworkInterfaceLink query object.</maml:para>
-				</maml:description>
-			</command:outputType>
-		</command:outputTypes>
-	</command:command>
-	<command:command xmlns:maml="http://schemas.microsoft.com/maml/2004/10" xmlns:command="http://schemas.microsoft.com/maml/dev/command/2004/10" xmlns:dev="http://schemas.microsoft.com/maml/dev/2004/10" xmlns:MSHelp="http://msdn.microsoft.com/mshelp">
-		<command:details>
-			<command:name>New-XurrentConfigurationItemNetworkInterfaceQuery</command:name>
-			<command:verb>New</command:verb>
-			<command:noun>XurrentConfigurationItemNetworkInterfaceQuery</command:noun>
-			<command:description>
-				<maml:para>A Xurrent ConfigurationItemNetworkInterface query.</maml:para>
-			</command:description>
-			<maml:copyright>
-				<maml:para>Copyright (c) 2026 Klaas Vandeweerdt</maml:para>
-			</maml:copyright>
-		</command:details>
-		<command:description>
-			<maml:para>Creates a new Xurrent ConfigurationItemNetworkInterface query using the provided parameters. The query can be used to define related objects to include when querying ConfigurationItemNetworkInterface.</maml:para>
-		</command:description>
-		<command:syntax>
-			<command:syntaxItem>
-				<maml:name>New-XurrentConfigurationItemNetworkInterfaceQuery</maml:name>
-				<command:parameter required="true" position="0">
-					<maml:name>Properties</maml:name>
-					<command:parameterValue required="true" variableLength="true">Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceField[]</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="1">
-					<maml:name>ItemsPerRequest</maml:name>
-					<command:parameterValue required="false">System.Int32</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="2">
-					<maml:name>Ci</maml:name>
-					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemQuery</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="3">
-					<maml:name>InboundLinks</maml:name>
-					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceLinkQuery</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="4">
-					<maml:name>InterfaceCategory</maml:name>
-					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceCategoryQuery</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="5">
-					<maml:name>OutboundLinks</maml:name>
-					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceLinkQuery</command:parameterValue>
-				</command:parameter>
-			</command:syntaxItem>
-		</command:syntax>
-		<command:parameters>
-			<command:parameter required="true" position="0">
-				<maml:name>Properties</maml:name>
-				<maml:description>
-					<maml:para>Specifies the ConfigurationItemNetworkInterface fields to include in the query results.</maml:para>
-				</maml:description>
-				<command:parameterValue required="true" variableLength="true">Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceField[]</command:parameterValue>
-				<dev:type><maml:name>Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceField[]</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="1">
-				<maml:name>ItemsPerRequest</maml:name>
-				<maml:description>
-					<maml:para>Sets the maximum number of ConfigurationItemNetworkInterface items returned per request in the ConfigurationItemNetworkInterfaceQuery.</maml:para>
-					<maml:para>Valid range: 1–100; values outside this range are rejected.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">System.Int32</command:parameterValue>
-				<dev:type><maml:name>System.Int32</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="2">
-				<maml:name>Ci</maml:name>
-				<maml:description>
-					<maml:para>Includes a nested ConfigurationItemQuery in the ConfigurationItemNetworkInterfaceQuery, allowing related ConfigurationItem data to be retrieved as part of the query.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemQuery</command:parameterValue>
-				<dev:type><maml:name>Works4me.Xurrent.GraphQL.ConfigurationItemQuery</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="3">
-				<maml:name>InboundLinks</maml:name>
-				<maml:description>
-					<maml:para>Includes a nested ConfigurationItemNetworkInterfaceLinkQuery in the ConfigurationItemNetworkInterfaceQuery, allowing related ConfigurationItemNetworkInterfaceLink data to be retrieved as part of the query.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceLinkQuery</command:parameterValue>
-				<dev:type><maml:name>Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceLinkQuery</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="4">
-				<maml:name>InterfaceCategory</maml:name>
-				<maml:description>
-					<maml:para>Includes a nested ConfigurationItemNetworkInterfaceCategoryQuery in the ConfigurationItemNetworkInterfaceQuery, allowing related ConfigurationItemNetworkInterfaceCategory data to be retrieved as part of the query.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceCategoryQuery</command:parameterValue>
-				<dev:type><maml:name>Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceCategoryQuery</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="5">
-				<maml:name>OutboundLinks</maml:name>
-				<maml:description>
-					<maml:para>Includes a nested ConfigurationItemNetworkInterfaceLinkQuery in the ConfigurationItemNetworkInterfaceQuery, allowing related ConfigurationItemNetworkInterfaceLink data to be retrieved as part of the query.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceLinkQuery</command:parameterValue>
-				<dev:type><maml:name>Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceLinkQuery</maml:name></dev:type>
-			</command:parameter>
-		</command:parameters>
-		<command:inputTypes>
-			<command:inputType>
-				<dev:type>
-					<maml:name>None</maml:name>
-				</dev:type>
-				<maml:description>
-					<maml:para>This cmdlet does not accept input from the pipeline.</maml:para>
-				</maml:description>
-			</command:inputType>
-		</command:inputTypes>
-		<command:outputTypes>
-			<command:outputType>
-				<dev:type>
-					<maml:name>Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceQuery</maml:name>
-				</dev:type>
-				<maml:description>
-					<maml:para>A ConfigurationItemNetworkInterface query object.</maml:para>
-				</maml:description>
-			</command:outputType>
-		</command:outputTypes>
-	</command:command>
-	<command:command xmlns:maml="http://schemas.microsoft.com/maml/2004/10" xmlns:command="http://schemas.microsoft.com/maml/dev/command/2004/10" xmlns:dev="http://schemas.microsoft.com/maml/dev/2004/10" xmlns:MSHelp="http://msdn.microsoft.com/mshelp">
-		<command:details>
 			<command:name>New-XurrentConfigurationItemQuery</command:name>
 			<command:verb>New</command:verb>
 			<command:noun>XurrentConfigurationItemQuery</command:noun>
@@ -14525,86 +13628,74 @@
 					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.AttachmentQuery</command:parameterValue>
 				</command:parameter>
 				<command:parameter required="false" position="11">
-					<maml:name>Drives</maml:name>
-					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemDriveQuery</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="12">
 					<maml:name>FinancialOwner</maml:name>
 					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.OrganizationQuery</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="13">
+				<command:parameter required="false" position="12">
 					<maml:name>Invoices</maml:name>
 					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.InvoiceQuery</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="14">
+				<command:parameter required="false" position="13">
 					<maml:name>LicensedSites</maml:name>
 					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.SiteQuery</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="15">
-					<maml:name>MemoryModules</maml:name>
-					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemMemoryModuleQuery</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="16">
-					<maml:name>NetworkInterfaces</maml:name>
-					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceQuery</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="17">
+				<command:parameter required="false" position="14">
 					<maml:name>OperatingSystem</maml:name>
 					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemQuery</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="18">
+				<command:parameter required="false" position="15">
 					<maml:name>Problems</maml:name>
 					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ProblemQuery</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="19">
+				<command:parameter required="false" position="16">
 					<maml:name>Product</maml:name>
 					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ProductQuery</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="20">
+				<command:parameter required="false" position="17">
 					<maml:name>Recurrence</maml:name>
 					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.RecurrenceQuery</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="21">
+				<command:parameter required="false" position="18">
 					<maml:name>RemarksAttachments</maml:name>
 					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.AttachmentQuery</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="22">
+				<command:parameter required="false" position="19">
 					<maml:name>Requests</maml:name>
 					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.RequestQuery</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="23">
+				<command:parameter required="false" position="20">
 					<maml:name>Service</maml:name>
 					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ServiceQuery</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="24">
+				<command:parameter required="false" position="21">
 					<maml:name>ServiceInstances</maml:name>
 					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ServiceInstanceQuery</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="25">
+				<command:parameter required="false" position="22">
 					<maml:name>Site</maml:name>
 					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.SiteQuery</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="26">
+				<command:parameter required="false" position="23">
 					<maml:name>Supplier</maml:name>
 					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.OrganizationQuery</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="27">
+				<command:parameter required="false" position="24">
 					<maml:name>SupportAccount</maml:name>
 					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.AccountQuery</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="28">
+				<command:parameter required="false" position="25">
 					<maml:name>SupportTeam</maml:name>
 					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.TeamQuery</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="29">
+				<command:parameter required="false" position="26">
 					<maml:name>Users</maml:name>
 					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.PersonQuery</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="30">
+				<command:parameter required="false" position="27">
 					<maml:name>WorkflowManager</maml:name>
 					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.PersonQuery</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="31">
+				<command:parameter required="false" position="28">
 					<maml:name>WorkflowTemplate</maml:name>
 					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.WorkflowTemplateQuery</command:parameterValue>
 				</command:parameter>
@@ -14703,14 +13794,6 @@
 				<dev:type><maml:name>Works4me.Xurrent.GraphQL.AttachmentQuery</maml:name></dev:type>
 			</command:parameter>
 			<command:parameter required="false" position="11">
-				<maml:name>Drives</maml:name>
-				<maml:description>
-					<maml:para>Includes a nested ConfigurationItemDriveQuery in the ConfigurationItemQuery, allowing related ConfigurationItemDrive data to be retrieved as part of the query.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemDriveQuery</command:parameterValue>
-				<dev:type><maml:name>Works4me.Xurrent.GraphQL.ConfigurationItemDriveQuery</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="12">
 				<maml:name>FinancialOwner</maml:name>
 				<maml:description>
 					<maml:para>Includes a nested OrganizationQuery in the ConfigurationItemQuery, allowing related Organization data to be retrieved as part of the query.</maml:para>
@@ -14718,7 +13801,7 @@
 				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.OrganizationQuery</command:parameterValue>
 				<dev:type><maml:name>Works4me.Xurrent.GraphQL.OrganizationQuery</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="13">
+			<command:parameter required="false" position="12">
 				<maml:name>Invoices</maml:name>
 				<maml:description>
 					<maml:para>Includes a nested InvoiceQuery in the ConfigurationItemQuery, allowing related Invoice data to be retrieved as part of the query.</maml:para>
@@ -14726,7 +13809,7 @@
 				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.InvoiceQuery</command:parameterValue>
 				<dev:type><maml:name>Works4me.Xurrent.GraphQL.InvoiceQuery</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="14">
+			<command:parameter required="false" position="13">
 				<maml:name>LicensedSites</maml:name>
 				<maml:description>
 					<maml:para>Includes a nested SiteQuery in the ConfigurationItemQuery, allowing related Site data to be retrieved as part of the query.</maml:para>
@@ -14734,23 +13817,7 @@
 				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.SiteQuery</command:parameterValue>
 				<dev:type><maml:name>Works4me.Xurrent.GraphQL.SiteQuery</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="15">
-				<maml:name>MemoryModules</maml:name>
-				<maml:description>
-					<maml:para>Includes a nested ConfigurationItemMemoryModuleQuery in the ConfigurationItemQuery, allowing related ConfigurationItemMemoryModule data to be retrieved as part of the query.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemMemoryModuleQuery</command:parameterValue>
-				<dev:type><maml:name>Works4me.Xurrent.GraphQL.ConfigurationItemMemoryModuleQuery</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="16">
-				<maml:name>NetworkInterfaces</maml:name>
-				<maml:description>
-					<maml:para>Includes a nested ConfigurationItemNetworkInterfaceQuery in the ConfigurationItemQuery, allowing related ConfigurationItemNetworkInterface data to be retrieved as part of the query.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceQuery</command:parameterValue>
-				<dev:type><maml:name>Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceQuery</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="17">
+			<command:parameter required="false" position="14">
 				<maml:name>OperatingSystem</maml:name>
 				<maml:description>
 					<maml:para>Includes a nested ConfigurationItemQuery in the ConfigurationItemQuery, allowing related ConfigurationItem data to be retrieved as part of the query.</maml:para>
@@ -14758,7 +13825,7 @@
 				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemQuery</command:parameterValue>
 				<dev:type><maml:name>Works4me.Xurrent.GraphQL.ConfigurationItemQuery</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="18">
+			<command:parameter required="false" position="15">
 				<maml:name>Problems</maml:name>
 				<maml:description>
 					<maml:para>Includes a nested ProblemQuery in the ConfigurationItemQuery, allowing related Problem data to be retrieved as part of the query.</maml:para>
@@ -14766,7 +13833,7 @@
 				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ProblemQuery</command:parameterValue>
 				<dev:type><maml:name>Works4me.Xurrent.GraphQL.ProblemQuery</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="19">
+			<command:parameter required="false" position="16">
 				<maml:name>Product</maml:name>
 				<maml:description>
 					<maml:para>Includes a nested ProductQuery in the ConfigurationItemQuery, allowing related Product data to be retrieved as part of the query.</maml:para>
@@ -14774,7 +13841,7 @@
 				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ProductQuery</command:parameterValue>
 				<dev:type><maml:name>Works4me.Xurrent.GraphQL.ProductQuery</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="20">
+			<command:parameter required="false" position="17">
 				<maml:name>Recurrence</maml:name>
 				<maml:description>
 					<maml:para>Includes a nested RecurrenceQuery in the ConfigurationItemQuery, allowing related Recurrence data to be retrieved as part of the query.</maml:para>
@@ -14782,7 +13849,7 @@
 				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.RecurrenceQuery</command:parameterValue>
 				<dev:type><maml:name>Works4me.Xurrent.GraphQL.RecurrenceQuery</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="21">
+			<command:parameter required="false" position="18">
 				<maml:name>RemarksAttachments</maml:name>
 				<maml:description>
 					<maml:para>Includes a nested AttachmentQuery in the ConfigurationItemQuery, allowing related Attachment data to be retrieved as part of the query.</maml:para>
@@ -14790,7 +13857,7 @@
 				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.AttachmentQuery</command:parameterValue>
 				<dev:type><maml:name>Works4me.Xurrent.GraphQL.AttachmentQuery</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="22">
+			<command:parameter required="false" position="19">
 				<maml:name>Requests</maml:name>
 				<maml:description>
 					<maml:para>Includes a nested RequestQuery in the ConfigurationItemQuery, allowing related Request data to be retrieved as part of the query.</maml:para>
@@ -14798,7 +13865,7 @@
 				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.RequestQuery</command:parameterValue>
 				<dev:type><maml:name>Works4me.Xurrent.GraphQL.RequestQuery</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="23">
+			<command:parameter required="false" position="20">
 				<maml:name>Service</maml:name>
 				<maml:description>
 					<maml:para>Includes a nested ServiceQuery in the ConfigurationItemQuery, allowing related Service data to be retrieved as part of the query.</maml:para>
@@ -14806,7 +13873,7 @@
 				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ServiceQuery</command:parameterValue>
 				<dev:type><maml:name>Works4me.Xurrent.GraphQL.ServiceQuery</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="24">
+			<command:parameter required="false" position="21">
 				<maml:name>ServiceInstances</maml:name>
 				<maml:description>
 					<maml:para>Includes a nested ServiceInstanceQuery in the ConfigurationItemQuery, allowing related ServiceInstance data to be retrieved as part of the query.</maml:para>
@@ -14814,7 +13881,7 @@
 				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ServiceInstanceQuery</command:parameterValue>
 				<dev:type><maml:name>Works4me.Xurrent.GraphQL.ServiceInstanceQuery</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="25">
+			<command:parameter required="false" position="22">
 				<maml:name>Site</maml:name>
 				<maml:description>
 					<maml:para>Includes a nested SiteQuery in the ConfigurationItemQuery, allowing related Site data to be retrieved as part of the query.</maml:para>
@@ -14822,7 +13889,7 @@
 				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.SiteQuery</command:parameterValue>
 				<dev:type><maml:name>Works4me.Xurrent.GraphQL.SiteQuery</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="26">
+			<command:parameter required="false" position="23">
 				<maml:name>Supplier</maml:name>
 				<maml:description>
 					<maml:para>Includes a nested OrganizationQuery in the ConfigurationItemQuery, allowing related Organization data to be retrieved as part of the query.</maml:para>
@@ -14830,7 +13897,7 @@
 				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.OrganizationQuery</command:parameterValue>
 				<dev:type><maml:name>Works4me.Xurrent.GraphQL.OrganizationQuery</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="27">
+			<command:parameter required="false" position="24">
 				<maml:name>SupportAccount</maml:name>
 				<maml:description>
 					<maml:para>Includes a nested AccountQuery in the ConfigurationItemQuery, allowing related Account data to be retrieved as part of the query.</maml:para>
@@ -14838,7 +13905,7 @@
 				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.AccountQuery</command:parameterValue>
 				<dev:type><maml:name>Works4me.Xurrent.GraphQL.AccountQuery</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="28">
+			<command:parameter required="false" position="25">
 				<maml:name>SupportTeam</maml:name>
 				<maml:description>
 					<maml:para>Includes a nested TeamQuery in the ConfigurationItemQuery, allowing related Team data to be retrieved as part of the query.</maml:para>
@@ -14846,7 +13913,7 @@
 				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.TeamQuery</command:parameterValue>
 				<dev:type><maml:name>Works4me.Xurrent.GraphQL.TeamQuery</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="29">
+			<command:parameter required="false" position="26">
 				<maml:name>Users</maml:name>
 				<maml:description>
 					<maml:para>Includes a nested PersonQuery in the ConfigurationItemQuery, allowing related Person data to be retrieved as part of the query.</maml:para>
@@ -14854,7 +13921,7 @@
 				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.PersonQuery</command:parameterValue>
 				<dev:type><maml:name>Works4me.Xurrent.GraphQL.PersonQuery</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="30">
+			<command:parameter required="false" position="27">
 				<maml:name>WorkflowManager</maml:name>
 				<maml:description>
 					<maml:para>Includes a nested PersonQuery in the ConfigurationItemQuery, allowing related Person data to be retrieved as part of the query.</maml:para>
@@ -14862,7 +13929,7 @@
 				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.PersonQuery</command:parameterValue>
 				<dev:type><maml:name>Works4me.Xurrent.GraphQL.PersonQuery</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="31">
+			<command:parameter required="false" position="28">
 				<maml:name>WorkflowTemplate</maml:name>
 				<maml:description>
 					<maml:para>Includes a nested WorkflowTemplateQuery in the ConfigurationItemQuery, allowing related WorkflowTemplate data to be retrieved as part of the query.</maml:para>
@@ -24798,54 +23865,58 @@
 					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.PersonSendEmailNotifications</command:parameterValue>
 				</command:parameter>
 				<command:parameter required="false" position="29">
+					<maml:name>SendTeamsNotifications</maml:name>
+					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.PersonSendTeamsNotifications</command:parameterValue>
+				</command:parameter>
+				<command:parameter required="false" position="30">
 					<maml:name>ShowNotificationPopup</maml:name>
 					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.PersonShowNotificationPopup</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="30">
+				<command:parameter required="false" position="31">
 					<maml:name>SiteId</maml:name>
 					<command:parameterValue required="false">System.String</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="31">
+				<command:parameter required="false" position="32">
 					<maml:name>SkillPoolIds</maml:name>
 					<command:parameterValue required="false" variableLength="true">System.String[]</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="32">
+				<command:parameter required="false" position="33">
 					<maml:name>Source</maml:name>
 					<command:parameterValue required="false">System.String</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="33">
+				<command:parameter required="false" position="34">
 					<maml:name>SourceID</maml:name>
 					<command:parameterValue required="false">System.String</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="34">
+				<command:parameter required="false" position="35">
 					<maml:name>SupportID</maml:name>
 					<command:parameterValue required="false">System.String</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="35">
+				<command:parameter required="false" position="36">
 					<maml:name>TeamIds</maml:name>
 					<command:parameterValue required="false" variableLength="true">System.String[]</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="36">
+				<command:parameter required="false" position="37">
 					<maml:name>TimeFormat24h</maml:name>
 					<command:parameterValue required="false">System.Boolean</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="37">
+				<command:parameter required="false" position="38">
 					<maml:name>TimeZone</maml:name>
 					<command:parameterValue required="false">System.String</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="38">
+				<command:parameter required="false" position="39">
 					<maml:name>UiExtensionId</maml:name>
 					<command:parameterValue required="false">System.String</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="39">
+				<command:parameter required="false" position="40">
 					<maml:name>Vip</maml:name>
 					<command:parameterValue required="false">System.Boolean</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="40">
+				<command:parameter required="false" position="41">
 					<maml:name>WorkHoursId</maml:name>
 					<command:parameterValue required="false">System.String</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="41">
+				<command:parameter required="false" position="42">
 					<maml:name>PersonQuery</maml:name>
 					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.PersonQuery</command:parameterValue>
 				</command:parameter>
@@ -25085,6 +24156,14 @@
 				<dev:type><maml:name>Works4me.Xurrent.GraphQL.PersonSendEmailNotifications</maml:name></dev:type>
 			</command:parameter>
 			<command:parameter required="false" position="29">
+				<maml:name>SendTeamsNotifications</maml:name>
+				<maml:description>
+					<maml:para>Indicates whether to send Microsoft Teams notifications to the person. Only the Task Assigned to Approver notification is sent to Microsoft Teams.</maml:para>
+				</maml:description>
+				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.PersonSendTeamsNotifications</command:parameterValue>
+				<dev:type><maml:name>Works4me.Xurrent.GraphQL.PersonSendTeamsNotifications</maml:name></dev:type>
+			</command:parameter>
+			<command:parameter required="false" position="30">
 				<maml:name>ShowNotificationPopup</maml:name>
 				<maml:description>
 					<maml:para>Indicates when to show a notification popup to the person.</maml:para>
@@ -25092,7 +24171,7 @@
 				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.PersonShowNotificationPopup</command:parameterValue>
 				<dev:type><maml:name>Works4me.Xurrent.GraphQL.PersonShowNotificationPopup</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="30">
+			<command:parameter required="false" position="31">
 				<maml:name>SiteId</maml:name>
 				<maml:description>
 					<maml:para>Where the person is stationed.</maml:para>
@@ -25100,7 +24179,7 @@
 				<command:parameterValue required="false">System.String</command:parameterValue>
 				<dev:type><maml:name>System.String</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="31">
+			<command:parameter required="false" position="32">
 				<maml:name>SkillPoolIds</maml:name>
 				<maml:description>
 					<maml:para>Skill pools this person belongs to.</maml:para>
@@ -25108,7 +24187,7 @@
 				<command:parameterValue required="false" variableLength="true">System.String[]</command:parameterValue>
 				<dev:type><maml:name>System.String[]</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="32">
+			<command:parameter required="false" position="33">
 				<maml:name>Source</maml:name>
 				<maml:description>
 					<maml:para>An identifier for the client application submitting the resource or the name of an external system.</maml:para>
@@ -25116,7 +24195,7 @@
 				<command:parameterValue required="false">System.String</command:parameterValue>
 				<dev:type><maml:name>System.String</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="33">
+			<command:parameter required="false" position="34">
 				<maml:name>SourceID</maml:name>
 				<maml:description>
 					<maml:para>The unique identifier of the resource in an external system.</maml:para>
@@ -25124,7 +24203,7 @@
 				<command:parameterValue required="false">System.String</command:parameterValue>
 				<dev:type><maml:name>System.String</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="34">
+			<command:parameter required="false" position="35">
 				<maml:name>SupportID</maml:name>
 				<maml:description>
 					<maml:para>A number or code that a service desk analyst can ask the person for when the person contacts the service desk for support.</maml:para>
@@ -25132,7 +24211,7 @@
 				<command:parameterValue required="false">System.String</command:parameterValue>
 				<dev:type><maml:name>System.String</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="35">
+			<command:parameter required="false" position="36">
 				<maml:name>TeamIds</maml:name>
 				<maml:description>
 					<maml:para>Teams this person belongs to.</maml:para>
@@ -25140,7 +24219,7 @@
 				<command:parameterValue required="false" variableLength="true">System.String[]</command:parameterValue>
 				<dev:type><maml:name>System.String[]</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="36">
+			<command:parameter required="false" position="37">
 				<maml:name>TimeFormat24h</maml:name>
 				<maml:description>
 					<maml:para>Whether the person prefers to see times displayed within the Xurrent service in the 24-hour format or not (in which case the 12-hour format is applied).</maml:para>
@@ -25148,7 +24227,7 @@
 				<command:parameterValue required="false">System.Boolean</command:parameterValue>
 				<dev:type><maml:name>System.Boolean</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="37">
+			<command:parameter required="false" position="38">
 				<maml:name>TimeZone</maml:name>
 				<maml:description>
 					<maml:para>The time zone in which the person normally resides.</maml:para>
@@ -25157,7 +24236,7 @@
 				<command:parameterValue required="false">System.String</command:parameterValue>
 				<dev:type><maml:name>System.String</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="38">
+			<command:parameter required="false" position="39">
 				<maml:name>UiExtensionId</maml:name>
 				<maml:description>
 					<maml:para>UI extension that is to be applied to the record.</maml:para>
@@ -25165,7 +24244,7 @@
 				<command:parameterValue required="false">System.String</command:parameterValue>
 				<dev:type><maml:name>System.String</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="39">
+			<command:parameter required="false" position="40">
 				<maml:name>Vip</maml:name>
 				<maml:description>
 					<maml:para>Whether the person is a very important person.</maml:para>
@@ -25173,7 +24252,7 @@
 				<command:parameterValue required="false">System.Boolean</command:parameterValue>
 				<dev:type><maml:name>System.Boolean</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="40">
+			<command:parameter required="false" position="41">
 				<maml:name>WorkHoursId</maml:name>
 				<maml:description>
 					<maml:para>Calendar that represents the work hours of the person.</maml:para>
@@ -25181,7 +24260,7 @@
 				<command:parameterValue required="false">System.String</command:parameterValue>
 				<dev:type><maml:name>System.String</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="41">
+			<command:parameter required="false" position="42">
 				<maml:name>PersonQuery</maml:name>
 				<maml:description>
 					<maml:para>Specifies the PersonQuery used to shape the Person field inside the PersonCreatePayload. If omitted, a default selection is used.</maml:para>
@@ -52194,10 +51273,6 @@
 					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ColorPaletteQuery</command:parameterValue>
 				</command:parameter>
 				<command:parameter required="false" position="9">
-					<maml:name>SelectedRecordsAsConfigurationItemNetworkInterfaceCategory</maml:name>
-					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceCategoryQuery</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="9">
 					<maml:name>SelectedRecordsAsConfigurationItem</maml:name>
 					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemQuery</command:parameterValue>
 				</command:parameter>
@@ -52654,14 +51729,6 @@
 				</maml:description>
 				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ColorPaletteQuery</command:parameterValue>
 				<dev:type><maml:name>Works4me.Xurrent.GraphQL.ColorPaletteQuery</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="9">
-				<maml:name>SelectedRecordsAsConfigurationItemNetworkInterfaceCategory</maml:name>
-				<maml:description>
-					<maml:para>Includes a nested ConfigurationItemNetworkInterfaceCategoryQuery in the SyncSetQuery, allowing related SelectedRecords data, cast to ConfigurationItemNetworkInterfaceCategory, to be retrieved as part of the query.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceCategoryQuery</command:parameterValue>
-				<dev:type><maml:name>Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceCategoryQuery</maml:name></dev:type>
 			</command:parameter>
 			<command:parameter required="false" position="9">
 				<maml:name>SelectedRecordsAsConfigurationItem</maml:name>
@@ -57769,18 +56836,6 @@
 					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.AccountQuery</command:parameterValue>
 				</command:parameter>
 				<command:parameter required="false" position="7">
-					<maml:name>TrashedAsConfigurationItemDrive</maml:name>
-					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemDriveQuery</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="7">
-					<maml:name>TrashedAsConfigurationItemMemoryModule</maml:name>
-					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemMemoryModuleQuery</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="7">
-					<maml:name>TrashedAsConfigurationItemNetworkInterface</maml:name>
-					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceQuery</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="7">
 					<maml:name>TrashedAsConfigurationItem</maml:name>
 					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemQuery</command:parameterValue>
 				</command:parameter>
@@ -57901,30 +56956,6 @@
 				</maml:description>
 				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.AccountQuery</command:parameterValue>
 				<dev:type><maml:name>Works4me.Xurrent.GraphQL.AccountQuery</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="7">
-				<maml:name>TrashedAsConfigurationItemDrive</maml:name>
-				<maml:description>
-					<maml:para>Includes a nested ConfigurationItemDriveQuery in the TrashQuery, allowing related Trashed data, cast to ConfigurationItemDrive, to be retrieved as part of the query.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemDriveQuery</command:parameterValue>
-				<dev:type><maml:name>Works4me.Xurrent.GraphQL.ConfigurationItemDriveQuery</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="7">
-				<maml:name>TrashedAsConfigurationItemMemoryModule</maml:name>
-				<maml:description>
-					<maml:para>Includes a nested ConfigurationItemMemoryModuleQuery in the TrashQuery, allowing related Trashed data, cast to ConfigurationItemMemoryModule, to be retrieved as part of the query.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemMemoryModuleQuery</command:parameterValue>
-				<dev:type><maml:name>Works4me.Xurrent.GraphQL.ConfigurationItemMemoryModuleQuery</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="7">
-				<maml:name>TrashedAsConfigurationItemNetworkInterface</maml:name>
-				<maml:description>
-					<maml:para>Includes a nested ConfigurationItemNetworkInterfaceQuery in the TrashQuery, allowing related Trashed data, cast to ConfigurationItemNetworkInterface, to be retrieved as part of the query.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceQuery</command:parameterValue>
-				<dev:type><maml:name>Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceQuery</maml:name></dev:type>
 			</command:parameter>
 			<command:parameter required="false" position="7">
 				<maml:name>TrashedAsConfigurationItem</maml:name>
@@ -67810,145 +66841,6 @@
 	</command:command>
 	<command:command xmlns:maml="http://schemas.microsoft.com/maml/2004/10" xmlns:command="http://schemas.microsoft.com/maml/dev/command/2004/10" xmlns:dev="http://schemas.microsoft.com/maml/dev/2004/10" xmlns:MSHelp="http://msdn.microsoft.com/mshelp">
 		<command:details>
-			<command:name>Set-XurrentCiNetworkInterfaceCategory</command:name>
-			<command:verb>Set</command:verb>
-			<command:noun>XurrentCiNetworkInterfaceCategory</command:noun>
-			<command:description>
-				<maml:para>Creates a new CiNetworkInterfaceCategory via the Xurrent GraphQL API.</maml:para>
-			</command:description>
-			<maml:copyright>
-				<maml:para>Copyright (c) 2026 Klaas Vandeweerdt</maml:para>
-			</maml:copyright>
-		</command:details>
-		<command:description>
-			<maml:para>Creates a new CiNetworkInterfaceCategory and writes the resulting CiNetworkInterfaceCategoryUpdatePayload object to the pipeline.</maml:para>
-		</command:description>
-		<command:syntax>
-			<command:syntaxItem>
-				<maml:name>Set-XurrentCiNetworkInterfaceCategory</maml:name>
-				<command:parameter required="true" position="0">
-					<maml:name>Id</maml:name>
-					<command:parameterValue required="true">System.String</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="1">
-					<maml:name>ClientMutationId</maml:name>
-					<command:parameterValue required="false">System.String</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="2">
-					<maml:name>Disabled</maml:name>
-					<command:parameterValue required="false">System.Boolean</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="3">
-					<maml:name>Name</maml:name>
-					<command:parameterValue required="false">System.String</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="4">
-					<maml:name>Reference</maml:name>
-					<command:parameterValue required="false">System.String</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="5">
-					<maml:name>Source</maml:name>
-					<command:parameterValue required="false">System.String</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="6">
-					<maml:name>SourceID</maml:name>
-					<command:parameterValue required="false">System.String</command:parameterValue>
-				</command:parameter>
-				<command:parameter required="false" position="7">
-					<maml:name>ConfigurationItemNetworkInterfaceCategoryQuery</maml:name>
-					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceCategoryQuery</command:parameterValue>
-				</command:parameter>
-			</command:syntaxItem>
-		</command:syntax>
-		<command:parameters>
-			<command:parameter required="true" position="0">
-				<maml:name>Id</maml:name>
-				<maml:description>
-					<maml:para>The node ID of the record to update.</maml:para>
-				</maml:description>
-				<command:parameterValue required="true">System.String</command:parameterValue>
-				<dev:type><maml:name>System.String</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="1">
-				<maml:name>ClientMutationId</maml:name>
-				<maml:description>
-					<maml:para>A unique identifier for the client performing the mutation.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">System.String</command:parameterValue>
-				<dev:type><maml:name>System.String</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="2">
-				<maml:name>Disabled</maml:name>
-				<maml:description>
-					<maml:para>Whether the category may not be used to classify new network interfaces.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">System.Boolean</command:parameterValue>
-				<dev:type><maml:name>System.Boolean</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="3">
-				<maml:name>Name</maml:name>
-				<maml:description>
-					<maml:para>Human-readable display name of the category.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">System.String</command:parameterValue>
-				<dev:type><maml:name>System.String</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="4">
-				<maml:name>Reference</maml:name>
-				<maml:description>
-					<maml:para>Stable identifier for the category, typically the IANA ifType reference (e.g. ethernet_csmacd). Immutable after creation.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">System.String</command:parameterValue>
-				<dev:type><maml:name>System.String</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="5">
-				<maml:name>Source</maml:name>
-				<maml:description>
-					<maml:para>An identifier for the client application submitting the resource or the name of an external system.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">System.String</command:parameterValue>
-				<dev:type><maml:name>System.String</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="6">
-				<maml:name>SourceID</maml:name>
-				<maml:description>
-					<maml:para>The unique identifier of the resource in an external system.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">System.String</command:parameterValue>
-				<dev:type><maml:name>System.String</maml:name></dev:type>
-			</command:parameter>
-			<command:parameter required="false" position="7">
-				<maml:name>ConfigurationItemNetworkInterfaceCategoryQuery</maml:name>
-				<maml:description>
-					<maml:para>Specifies the ConfigurationItemNetworkInterfaceCategoryQuery used to shape the CiNetworkInterfaceCategory field inside the CiNetworkInterfaceCategoryUpdatePayload. If omitted, a default selection is used.</maml:para>
-				</maml:description>
-				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceCategoryQuery</command:parameterValue>
-				<dev:type><maml:name>Works4me.Xurrent.GraphQL.ConfigurationItemNetworkInterfaceCategoryQuery</maml:name></dev:type>
-			</command:parameter>
-		</command:parameters>
-		<command:inputTypes>
-			<command:inputType>
-				<dev:type>
-					<maml:name>None</maml:name>
-				</dev:type>
-				<maml:description>
-					<maml:para>This cmdlet does not accept input from the pipeline.</maml:para>
-				</maml:description>
-			</command:inputType>
-		</command:inputTypes>
-		<command:outputTypes>
-			<command:outputType>
-				<dev:type>
-					<maml:name>Works4me.Xurrent.GraphQL.CiNetworkInterfaceCategoryUpdatePayload</maml:name>
-				</dev:type>
-				<maml:description>
-					<maml:para>The newly created CiNetworkInterfaceCategoryUpdatePayload object.</maml:para>
-				</maml:description>
-			</command:outputType>
-		</command:outputTypes>
-	</command:command>
-	<command:command xmlns:maml="http://schemas.microsoft.com/maml/2004/10" xmlns:command="http://schemas.microsoft.com/maml/dev/command/2004/10" xmlns:dev="http://schemas.microsoft.com/maml/dev/2004/10" xmlns:MSHelp="http://msdn.microsoft.com/mshelp">
-		<command:details>
 			<command:name>Set-XurrentClosureCode</command:name>
 			<command:verb>Set</command:verb>
 			<command:noun>XurrentClosureCode</command:noun>
@@ -68537,7 +67429,7 @@
 			<command:parameter required="false" position="3">
 				<maml:name>CiRelationsToDelete</maml:name>
 				<maml:description>
-					<maml:para>Identifiers of relations other configuration items to remove from the configuration item.</maml:para>
+					<maml:para>Identifiers of relations other configuration items to remove from the configuration item. One mutation can add, remove or change at most 200 relations.</maml:para>
 				</maml:description>
 				<command:parameterValue required="false" variableLength="true">System.String[]</command:parameterValue>
 				<dev:type><maml:name>System.String[]</maml:name></dev:type>
@@ -68547,7 +67439,8 @@
 				<maml:description>
 					<maml:para>Relations to remove from the configuration item, each addressed by the related.</maml:para>
 					<maml:para>configuration item&apos;s external identity (configurationItemSource,.configurationItemSourceID) instead of by relation identifier. A key that matches.</maml:para>
-					<maml:para>no current relation is ignored.</maml:para>
+					<maml:para>no current relation is ignored. One mutation can add, remove or change at most.</maml:para>
+					<maml:para>200 relations.</maml:para>
 				</maml:description>
 				<command:parameterValue required="false" variableLength="true">Works4me.Xurrent.GraphQL.Mutations.CiRelationSourceKeyInput[]</command:parameterValue>
 				<dev:type><maml:name>Works4me.Xurrent.GraphQL.Mutations.CiRelationSourceKeyInput[]</maml:name></dev:type>
@@ -68667,7 +67560,7 @@
 			<command:parameter required="false" position="19">
 				<maml:name>NewCiRelations</maml:name>
 				<maml:description>
-					<maml:para>Relations to other configuration items.</maml:para>
+					<maml:para>Relations to other configuration items. One mutation can add, remove or change at most 200 relations.</maml:para>
 				</maml:description>
 				<command:parameterValue required="false" variableLength="true">Works4me.Xurrent.GraphQL.Mutations.CiRelationInput[]</command:parameterValue>
 				<dev:type><maml:name>Works4me.Xurrent.GraphQL.Mutations.CiRelationInput[]</maml:name></dev:type>
@@ -72185,54 +71078,58 @@
 					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.PersonSendEmailNotifications</command:parameterValue>
 				</command:parameter>
 				<command:parameter required="false" position="33">
+					<maml:name>SendTeamsNotifications</maml:name>
+					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.PersonSendTeamsNotifications</command:parameterValue>
+				</command:parameter>
+				<command:parameter required="false" position="34">
 					<maml:name>ShowNotificationPopup</maml:name>
 					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.PersonShowNotificationPopup</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="34">
+				<command:parameter required="false" position="35">
 					<maml:name>SiteId</maml:name>
 					<command:parameterValue required="false">System.String</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="35">
+				<command:parameter required="false" position="36">
 					<maml:name>SkillPoolIds</maml:name>
 					<command:parameterValue required="false" variableLength="true">System.String[]</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="36">
+				<command:parameter required="false" position="37">
 					<maml:name>Source</maml:name>
 					<command:parameterValue required="false">System.String</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="37">
+				<command:parameter required="false" position="38">
 					<maml:name>SourceID</maml:name>
 					<command:parameterValue required="false">System.String</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="38">
+				<command:parameter required="false" position="39">
 					<maml:name>SupportID</maml:name>
 					<command:parameterValue required="false">System.String</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="39">
+				<command:parameter required="false" position="40">
 					<maml:name>TeamIds</maml:name>
 					<command:parameterValue required="false" variableLength="true">System.String[]</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="40">
+				<command:parameter required="false" position="41">
 					<maml:name>TimeFormat24h</maml:name>
 					<command:parameterValue required="false">System.Boolean</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="41">
+				<command:parameter required="false" position="42">
 					<maml:name>TimeZone</maml:name>
 					<command:parameterValue required="false">System.String</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="42">
+				<command:parameter required="false" position="43">
 					<maml:name>UiExtensionId</maml:name>
 					<command:parameterValue required="false">System.String</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="43">
+				<command:parameter required="false" position="44">
 					<maml:name>Vip</maml:name>
 					<command:parameterValue required="false">System.Boolean</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="44">
+				<command:parameter required="false" position="45">
 					<maml:name>WorkHoursId</maml:name>
 					<command:parameterValue required="false">System.String</command:parameterValue>
 				</command:parameter>
-				<command:parameter required="false" position="45">
+				<command:parameter required="false" position="46">
 					<maml:name>PersonQuery</maml:name>
 					<command:parameterValue required="false">Works4me.Xurrent.GraphQL.PersonQuery</command:parameterValue>
 				</command:parameter>
@@ -72504,6 +71401,14 @@
 				<dev:type><maml:name>Works4me.Xurrent.GraphQL.PersonSendEmailNotifications</maml:name></dev:type>
 			</command:parameter>
 			<command:parameter required="false" position="33">
+				<maml:name>SendTeamsNotifications</maml:name>
+				<maml:description>
+					<maml:para>Indicates whether to send Microsoft Teams notifications to the person. Only the Task Assigned to Approver notification is sent to Microsoft Teams.</maml:para>
+				</maml:description>
+				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.PersonSendTeamsNotifications</command:parameterValue>
+				<dev:type><maml:name>Works4me.Xurrent.GraphQL.PersonSendTeamsNotifications</maml:name></dev:type>
+			</command:parameter>
+			<command:parameter required="false" position="34">
 				<maml:name>ShowNotificationPopup</maml:name>
 				<maml:description>
 					<maml:para>Indicates when to show a notification popup to the person.</maml:para>
@@ -72511,7 +71416,7 @@
 				<command:parameterValue required="false">Works4me.Xurrent.GraphQL.PersonShowNotificationPopup</command:parameterValue>
 				<dev:type><maml:name>Works4me.Xurrent.GraphQL.PersonShowNotificationPopup</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="34">
+			<command:parameter required="false" position="35">
 				<maml:name>SiteId</maml:name>
 				<maml:description>
 					<maml:para>Where the person is stationed.</maml:para>
@@ -72519,7 +71424,7 @@
 				<command:parameterValue required="false">System.String</command:parameterValue>
 				<dev:type><maml:name>System.String</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="35">
+			<command:parameter required="false" position="36">
 				<maml:name>SkillPoolIds</maml:name>
 				<maml:description>
 					<maml:para>Skill pools this person belongs to.</maml:para>
@@ -72527,7 +71432,7 @@
 				<command:parameterValue required="false" variableLength="true">System.String[]</command:parameterValue>
 				<dev:type><maml:name>System.String[]</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="36">
+			<command:parameter required="false" position="37">
 				<maml:name>Source</maml:name>
 				<maml:description>
 					<maml:para>An identifier for the client application submitting the resource or the name of an external system.</maml:para>
@@ -72535,7 +71440,7 @@
 				<command:parameterValue required="false">System.String</command:parameterValue>
 				<dev:type><maml:name>System.String</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="37">
+			<command:parameter required="false" position="38">
 				<maml:name>SourceID</maml:name>
 				<maml:description>
 					<maml:para>The unique identifier of the resource in an external system.</maml:para>
@@ -72543,7 +71448,7 @@
 				<command:parameterValue required="false">System.String</command:parameterValue>
 				<dev:type><maml:name>System.String</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="38">
+			<command:parameter required="false" position="39">
 				<maml:name>SupportID</maml:name>
 				<maml:description>
 					<maml:para>A number or code that a service desk analyst can ask the person for when the person contacts the service desk for support.</maml:para>
@@ -72551,7 +71456,7 @@
 				<command:parameterValue required="false">System.String</command:parameterValue>
 				<dev:type><maml:name>System.String</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="39">
+			<command:parameter required="false" position="40">
 				<maml:name>TeamIds</maml:name>
 				<maml:description>
 					<maml:para>Teams this person belongs to.</maml:para>
@@ -72559,7 +71464,7 @@
 				<command:parameterValue required="false" variableLength="true">System.String[]</command:parameterValue>
 				<dev:type><maml:name>System.String[]</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="40">
+			<command:parameter required="false" position="41">
 				<maml:name>TimeFormat24h</maml:name>
 				<maml:description>
 					<maml:para>Whether the person prefers to see times displayed within the Xurrent service in the 24-hour format or not (in which case the 12-hour format is applied).</maml:para>
@@ -72567,7 +71472,7 @@
 				<command:parameterValue required="false">System.Boolean</command:parameterValue>
 				<dev:type><maml:name>System.Boolean</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="41">
+			<command:parameter required="false" position="42">
 				<maml:name>TimeZone</maml:name>
 				<maml:description>
 					<maml:para>The time zone in which the person normally resides.</maml:para>
@@ -72576,7 +71481,7 @@
 				<command:parameterValue required="false">System.String</command:parameterValue>
 				<dev:type><maml:name>System.String</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="42">
+			<command:parameter required="false" position="43">
 				<maml:name>UiExtensionId</maml:name>
 				<maml:description>
 					<maml:para>UI extension that is to be applied to the record.</maml:para>
@@ -72584,7 +71489,7 @@
 				<command:parameterValue required="false">System.String</command:parameterValue>
 				<dev:type><maml:name>System.String</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="43">
+			<command:parameter required="false" position="44">
 				<maml:name>Vip</maml:name>
 				<maml:description>
 					<maml:para>Whether the person is a very important person.</maml:para>
@@ -72592,7 +71497,7 @@
 				<command:parameterValue required="false">System.Boolean</command:parameterValue>
 				<dev:type><maml:name>System.Boolean</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="44">
+			<command:parameter required="false" position="45">
 				<maml:name>WorkHoursId</maml:name>
 				<maml:description>
 					<maml:para>Calendar that represents the work hours of the person.</maml:para>
@@ -72600,7 +71505,7 @@
 				<command:parameterValue required="false">System.String</command:parameterValue>
 				<dev:type><maml:name>System.String</maml:name></dev:type>
 			</command:parameter>
-			<command:parameter required="false" position="45">
+			<command:parameter required="false" position="46">
 				<maml:name>PersonQuery</maml:name>
 				<maml:description>
 					<maml:para>Specifies the PersonQuery used to shape the Person field inside the PersonUpdatePayload. If omitted, a default selection is used.</maml:para>
