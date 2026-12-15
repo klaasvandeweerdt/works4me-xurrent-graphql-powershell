@@ -43,7 +43,7 @@
 	<PropertyGroup>
 		<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
 		<Title>$(AssemblyName)</Title>
-		<Version>1.1.1</Version>
+		<Version>1.1.2</Version>
 		<Authors>Klaas Vandeweerdt</Authors>
 		<Description>A PowerShell module for accessing the Xurrent GraphQL API.</Description>
 		<Copyright>Copyright © 2026 Klaas Vandeweerdt</Copyright>
@@ -51,8 +51,8 @@
 		<RepositoryType>git</RepositoryType>
 		<RepositoryUrl>https://github.com/klaasvandeweerdt/works4me-xurrent-graphql-powershell</RepositoryUrl>
 		<PackageTags>4me;Xurrent;Works4me;GraphQL</PackageTags>
-		<AssemblyVersion>1.1.1</AssemblyVersion>
-		<FileVersion>1.1.1</FileVersion>
+		<AssemblyVersion>1.1.2</AssemblyVersion>
+		<FileVersion>1.1.2</FileVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net472|AnyCPU'">
